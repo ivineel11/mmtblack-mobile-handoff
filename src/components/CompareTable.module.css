@@ -16,9 +16,6 @@
 /* The 28 px between the app bar and the pinned title, in the page colour too, so the rows that have
    passed the title don't show above it. It only covers the 36 px section gap when it pins. */
 .sectionTitle::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--pin-gap); background: var(--page); }
-/* Dark: the eyebrow title is 16 tall with 20 under it (Figma 3163:10288), so the header pins 36 under the title */
-:global(:root[data-theme='dark']) .section { --pin-head: calc(var(--pin-title) + 36px); }
-:global(:root[data-theme='dark']) .sectionTitle { padding-bottom: 20px; }
 /* The title lets go together with the header row: the section ends 70 px (the header) before the
    card does, and the margin below makes up for it */
 .section { margin-bottom: 70px; }
@@ -38,7 +35,7 @@
 .headLabel { justify-content: flex-start; font-weight: 700; font-size: 1rem; line-height: 1.5; /* 24 / 16 */ color: var(--ink-strong); }
 .headTier { align-items: center; gap: 2px; padding: 16px 8px; text-align: center; }
 .headTier > span { display: block; }
-/* The member's tier (Platinum; Gold in dark, Figma 3163:10288): #FFEBCD → white, its top corners rounded 16 (Figma 3003:34359) */
+/* The member's tier (Platinum): #FFEBCD → white, its top corners rounded 16 (Figma 3003:34359) */
 .headYours { background: var(--tier-highlight); border-radius: 16px 16px 0 0; }
 .tierName { font-weight: 700; font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink-strong); }
 .tierNote { font-size: 0.75rem; line-height: 1.3334; /* 16 / 12 */ color: var(--text-secondary); }

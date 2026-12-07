@@ -58,7 +58,7 @@ describe('benefit cards', () => {
       const image = details!.image;
       // Figma's Fill: 304 wide, or 270 and more for the photos Figma fills from the raw file (2026-12-07)
       if (image.short === undefined) expect(image.width, id).toBeGreaterThanOrEqual(270);
-      else expect(image.ground, id).toMatch(/^var\(--[a-z-]+\)$/); // a colour token in global.css, with its dark value
+      else expect(image.ground, id).toMatch(/^var\(--[a-z-]+\)$/); // a colour token in global.css
       const files = image.srcSet.split(', ').map((f: string) => f.split(' ')[0]);
       expect(files, id).toContain(image.src);
       for (const f of files) expect(onDisk, f).toContain(f);

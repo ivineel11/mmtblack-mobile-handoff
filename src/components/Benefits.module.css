@@ -2,8 +2,6 @@
    white list. Rows 64 each (68 for Cab, whose title wraps), and View more benefits 48; a 1 px rule between rows, included
    in layout (closed 243 tall, open 442) */
 .section { display: flex; flex-direction: column; gap: 16px; }
-/* Dark: the eyebrow title, 20 above the list (Figma 3163:10288) */
-:global(:root[data-theme='dark']) .section { gap: 20px; }
 .list { border-radius: 16px; background: var(--surface); box-shadow: var(--surface-edge); overflow: clip; }
 .rows { display: flex; flex-direction: column; }
 .list > .item { border-top: 1px solid var(--list-rule); }

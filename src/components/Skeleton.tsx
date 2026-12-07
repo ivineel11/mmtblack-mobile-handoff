@@ -4,23 +4,21 @@ import { useBoot } from '../motion/Boot';
 import { useTuning } from '../motion/tuning';
 import { BRAND_CLIP, BRAND_LINES, LOOP_CLIP, SECTIONS, SECTIONS_CLIP, SKELETON_OUT_CLIP, clipValue } from '../motion/intro';
 import { boneOpacity, skeletonOn } from '../motion/skeleton';
-import { useTheme } from '../theme';
-import { useTier } from '../tier';
 import { useFit } from '../layout';
 import s_ from './Skeleton.module.css';
 
 /**
- * The skeleton shown while the page loads (Vineel, 2026-12-06), in place of the gem loader. No Figma for it: it is the
- * first screen itself in grey, so it matches whatever the page is showing (light or dark, any tier, any phone width)
+ * The skeleton shown while the page loads (Vineel, 2026-12-06). No Figma for it: it is the first screen itself in grey,
+ * so it matches whatever the page is showing (any phone width)
  * and nothing jumps when the page comes in. Elements on the page marked `data-bone` are measured where they will
  * land (their layout box, before the intro's rise moves them):
  *
  * - `text`: one rounded bar per line of text, as wide as the line, about 80% of the type's height
- * - `box`: the element's own box and corners (`data-bone-radius` overrides them): the gem, the period chip, the
+ * - `box`: the element's own box and corners (`data-bone-radius` overrides them): the logo, the period chip, the
  *   rails, the earnings tiles
  * - `card`: the card itself as a soft panel in its own surface colour, its bones drawn on it
  *
- * The bones are the empty rail's colour (`--track`, a few percent of ink in each theme and tier theme), the panels the
+ * The bones are the empty rail's colour (`--track`, a few percent of ink), the panels the
  * card surface's (`--surface`) at Skeleton · Card panel %, so the skeleton adds no colour of its own. Each bone's
  * opacity follows the Skeleton · Loop clip (motion/skeleton.ts): in one by one in reading order, hold, out together,
  * again. Then the hand-off (Skeleton · Hand-off): by default each bone fades out exactly as its own content fades in
@@ -94,7 +92,7 @@ function measure(page: HTMLElement, screen: HTMLElement): Bone[] {
   let brandLine = 0;
   for (const el of page.querySelectorAll<HTMLElement>('[data-bone]')) {
     const kind = el.dataset.bone as Kind;
-    // The brand's bones are its lines in order (the gem, the name, the tier, the validity; dark has no name), each
+    // The brand's bones are its lines in order (the logo, the name, the tier, the validity), each
     // section's bones belong to the section
     const section = el.closest<HTMLElement>('[data-entry]')?.dataset.entry;
     const entry: Entry | undefined = el.closest('header')
@@ -120,13 +118,11 @@ const round = (n: number) => Math.round(n * 100) / 100;
 export function Skeleton() {
   const { phase, loopPeriod } = useBoot();
   const { skeleton: t } = useTuning();
-  const theme = useTheme();
-  const tier = useTier();
   const fit = useFit();
   const layer = useRef<HTMLDivElement>(null);
   const [bones, setBones] = useState<Bone[]>([]);
 
-  // Measure the page under it, again whenever its layout changes (a theme, the phone's size, the fonts arriving)
+  // Measure the page under it, again whenever its layout changes (the phone's size, the fonts arriving)
   useLayoutEffect(() => {
     const page = layer.current?.parentElement;
     const main = page?.querySelector('main');
@@ -147,7 +143,7 @@ export function Skeleton() {
       cancelled = true;
       ro.disconnect();
     };
-  }, [theme, tier, fit.layoutWidth]);
+  }, [fit.layoutWidth]);
 
   // Each bone's opacity at the playhead, written straight to the bones (no React render per frame): its place in the
   // cascade, times the hand-off. Redrawn once a frame whatever moved (the loop, the fade, the page's cascade).

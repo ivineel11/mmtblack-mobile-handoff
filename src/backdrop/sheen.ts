@@ -4,7 +4,7 @@
 // 390 × 560 phone frame), blurred and scaled up. Here the blur is done on the 64 × 92 field
 // itself (a Gaussian, about one field cell at the default 6 px) and the browser scales the small
 // canvas up smoothly, so a frame costs ~6,000 pixels of maths and no full-screen blur filter
-// over the page (CLAUDE.md, performance).
+// over the page (README, performance).
 
 export type SheenParams = {
   /** Clock multiplier: 0 holds the frame */

@@ -4,7 +4,6 @@ import { DialRoot, DialTimeline } from 'dialkit';
 import 'dialkit/styles.css';
 import './dev/dialkit-layout.css';
 import './styles/global.css';
-import './theme'; // light or dark, before the first render
 import { App } from './App';
 import { TuningProvider } from './motion/tuning';
 import { keepPanelAboveDock } from './dev/dialLayout';

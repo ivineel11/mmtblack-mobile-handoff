@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { open, revealAll, scrollTo } from './helpers';
 
-// The settled page compared with approved reference images. Reduced motion holds the satin
+// The settled page compared with approved reference images. Reduced motion holds the backdrop
 // on its first frame (the Figma still) and skips the intro, so every run draws the same
 // pixels. The images are made on GitHub's runner ("Mobile landing tests" workflow); a Mac or
 // a cloud container draws text slightly differently, so they are only compared on GitHub.

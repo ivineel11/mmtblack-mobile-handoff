@@ -1,19 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { DialStore, TimelineStore, useDialTimeline } from 'dialkit';
-import { computeClipState, computeStaticTimeline, type TimelineClipStatic } from 'dialkit/timeline';
-import { ENTRY_GROUPS, INTRO, INTRO_ID, LOOP_CLIP, PARSED, SKELETON_OUT_CLIP, clipRestAt, clipSettledAt, clipValue, sample, trackValue } from './intro';
-import { flightFrames, gemStage, placeGem } from './flight';
-import { GEM, GEM_LOADER, holdStep, LOGO_STILL } from './loader';
-import { gemAngle, spinAt, spinDoneAt, spinOn, spinTurns, type Spin } from './spin';
+import { computeStaticTimeline, type TimelineClipStatic } from 'dialkit/timeline';
+import { ENTRY_GROUPS, INTRO, INTRO_ID, LOOP_CLIP, PARSED, SKELETON_OUT_CLIP, clipSettledAt, clipValue, sample } from './intro';
+import { holdStep, LOGO_STILL } from './loader';
 import { linker, linkingDrag, selection } from './linkedLayers';
 import { skeletonOn } from './skeleton';
-import { useTuning, useTuningActions, type Tuning } from './tuning';
-import { currentFit, scrollerRef, useFit } from '../layout';
-import { themedIcon } from '../icons';
-import { PICTURES } from '../backdrop/GradientBackdrop';
-import { currentTheme } from '../theme';
-import { currentTier, TIER_PICTURES } from '../tier';
+import { useTuning, useTuningActions } from './tuning';
+import { scrollerRef, useFit } from '../layout';
 
 /**
  * The intro plays on a DialKit timeline (see intro.ts). Boot starts it once the first
@@ -47,23 +41,9 @@ const CRITICAL = [
   '/assets/icons/mycash@3x.webp',
   '/assets/icons/savings-24.svg',
 ];
-// The gradient backdrop's picture for this theme, at the size image-set picks (GradientBackdrop.module.css), when this
-// theme's backdrop is the gradient (Backdrop · Light / Dark) and no tier theme puts its wash there instead
-const backdropPicture = (styles: { light: string; dark: string }) => {
-  const theme = currentTheme();
-  const tier = currentTier();
-  const size = window.devicePixelRatio > 1 ? 1 : 0;
-  // A tier theme's picture (Platinum grainy), or none for a coded wash
-  if (tier !== 'live') return TIER_PICTURES[tier] ? [TIER_PICTURES[tier][theme][size]] : [];
-  if (styles[theme] !== 'gradient') return [];
-  return [PICTURES[theme][size]];
-};
-function preload({ backdrop }: Pick<Tuning, 'backdrop'>) {
-  const tier = currentTier();
-  // Dark mode and the Platinum tier themes draw their own copies of the icons (icons.ts)
-  const icons = CRITICAL.map((src) => themedIcon(src, currentTheme(), tier));
-  // The logo's still (the beam's loop plays over it once it has loaded); the gem spin draws the turning gem from its sprite
-  const imgs = [...(GEM_LOADER ? [GEM.sprite] : []), LOGO_STILL, ...icons, ...backdropPicture(backdrop)].map((src) => {
+function preload() {
+  // The logo's still (the beam's loop plays over it once it has loaded) and the first screen's icons
+  const imgs = [LOGO_STILL, ...CRITICAL].map((src) => {
     const i = new Image();
     i.src = src;
     return i.decode().catch(() => undefined);
@@ -72,12 +52,11 @@ function preload({ backdrop }: Pick<Tuning, 'backdrop'>) {
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
-/** The groups that enter as the skeleton fades out (Skeleton · Page enters), or with the gem (Gem hand-off · Page
- *  enters); the floating button comes in after them */
+/** The groups that enter as the skeleton fades out (Skeleton · Page enters); the floating button comes in after them */
 const PAGE_GROUPS = ['Brand', 'Sections', 'Numbers', 'Floating button'];
 
 /**
- * A group of clips that follows an anchor (the skeleton's fade out, or the gem's landing). Where the
+ * A group of clips that follows an anchor (the skeleton's fade out). Where the
  * group starts relative to anchor + gap is kept as the timeline has it, so tuned timings
  * survive a reload; it changes only when the clips themselves are moved. The gap dial moves
  * the group by as much as the dial moves; switching the mode snaps it to the new anchor + gap.
@@ -125,9 +104,9 @@ export function BootProvider({ children }: { children: ReactNode }) {
   // whole. Runs in the store's own notify, so the dock never draws the dragged clip on its own
   // (linkedLayers.ts).
   const pinsOn = useRef<[string, string][]>([]);
-  const anchorClip = GEM_LOADER ? 'Gem flight' : SKELETON_OUT_CLIP;
-  const follow = GEM_LOADER ? tuning.path.entry : tuning.skeleton.entry;
-  const wait = GEM_LOADER ? tuning.path.wait : tuning.skeleton.wait;
+  const anchorClip = SKELETON_OUT_CLIP;
+  const follow = tuning.skeleton.entry;
+  const wait = tuning.skeleton.wait;
   pinsOn.current = follow !== 'manual' ? PAGE_GROUPS.map((g) => [anchorClip, g] as [string, string]) : [];
   useEffect(() => {
     const read = () => computeStaticTimeline(PARSED, DialStore.getValues(INTRO_ID));
@@ -139,65 +118,19 @@ export function BootProvider({ children }: { children: ReactNode }) {
   // clips follow the Skeleton · Fade out clip (its start, or its end with Once it has gone, + Then wait), so moving
   // the skeleton moves the whole entry with it. Their spacing is kept, and so is the timeline's own offset from the
   // fade (the page starts coming in a moment after the skeleton starts going): see followPin above.
-  // The gem spin: they follow the flight's landing (Gem hand-off · Page enters: Gem settles or Gem arrives), as on main.
   const pagePin = useRef<Pin | null>(null);
   useEffect(() => {
     if (follow === 'manual') return void (pagePin.current = null);
     const f = timeline.clips.find((c) => c.key === anchorClip);
     const page = timeline.clips.filter((c) => c.group && PAGE_GROUPS.includes(c.group));
     if (!f || !page.length) return;
-    const anchor = GEM_LOADER ? (follow === 'settled' ? clipSettledAt(f) : f.at + f.duration) : follow === 'gone' ? clipSettledAt(f) : f.at;
+    const anchor = follow === 'gone' ? clipSettledAt(f) : f.at;
     shiftTo(page, followPin(pagePin, follow, anchor, wait / 1000, Math.min(...page.map((c) => c.at))));
   }, [timeline, follow, wait]);
 
   const live = useRef({ timeline, entryAt, tuning, reduced });
   live.current = { timeline, entryAt, tuning, reduced };
   const entered = useRef(false);
-
-  // The gem spin only. Gem spin: through the flight the gem's turn follows the playhead (so it scrubs); once the
-  // timeline has ended, it goes on in real time (spinOn), in slow motion too: still by default,
-  // or the slow loop (Gem spin · After it settles). At the loader's pace each turn lasts as long
-  // as the Loader · Gem turn clip, so retiming the loader retimes the flight's turn with it.
-  const idleRaf = useRef(0);
-  const stopIdle = () => {
-    cancelAnimationFrame(idleRaf.current);
-    idleRaf.current = 0;
-  };
-  const spinOf = (): Spin => {
-    const { tuning: tn, timeline: tl } = live.current;
-    const turn = tl.clips.find((c) => c.key === 'Loader.Gem turn');
-    return { ...tn.spin, turnTime: turn?.duration ?? 1.8 };
-  };
-  const spin = (f: TimelineClipStatic | undefined, time: number, ended: boolean) => {
-    const { reduced: still } = live.current;
-    if (!f || still) {
-      stopIdle();
-      spinTurns.set(0);
-      return;
-    }
-    const sp = spinOf();
-    const settle = clipSettledAt(f) - f.at;
-    if (!ended) {
-      stopIdle();
-      spinTurns.set(spinAt(time - f.at, settle, sp));
-      return;
-    }
-    if (idleRaf.current) return; // already looping (a resize or a dial change re-renders the end)
-    const step = spinOn(time - f.at, settle, sp);
-    let s = 0;
-    let last = performance.now();
-    spinTurns.set(step(0, sp));
-    // The live site (no dials to change it): a gem whose turns are done and stays still needs no ticking
-    if (import.meta.env.VITE_DIALS === '0' && sp.idle === 0 && spinDoneAt(settle, sp) <= time - f.at) return;
-    const tick = (now: number) => {
-      s += (now - last) / 1000 / Math.max(1, live.current.tuning.slow);
-      last = now;
-      spinTurns.set(step(s, spinOf()));
-      idleRaf.current = requestAnimationFrame(tick);
-    };
-    idleRaf.current = requestAnimationFrame(tick);
-  };
-  useEffect(() => stopIdle, []);
 
   // The page at the playhead
   const render = useCallback(() => {
@@ -209,19 +142,7 @@ export function BootProvider({ children }: { children: ReactNode }) {
     sample(tl.clips, t, tn.stagger);
     // Before the page enters, the skeleton is the screen (playing, or scrubbed back in the dock); a quick load and
     // Replay entry switch it off as they jump to the entry
-    if (!GEM_LOADER && t < entry - 0.1) skeletonOn.set(1);
-    // The flying gem hands over to the brand's own gem only once its spring has truly come
-    // to rest, so it lands without a snap (the page still enters at the visual settle)
-    const f = GEM_LOADER ? tl.clips.find((c) => c.key === 'Gem flight') : undefined;
-    if (f) {
-      const stage = t < f.at ? 0 : t < clipRestAt(f) ? 1 : 2;
-      gemStage.set(stage);
-      if (stage === 1) {
-        const v = (p: string) => trackValue(f, p, t) ?? clipValue('Gem flight', p).get();
-        placeGem(v('Travel'), v('Size'), tn.look.gemSize * currentFit().k, tn.path);
-      }
-    }
-    if (GEM_LOADER) spin(f, time, ended);
+    if (t < entry - 0.1) skeletonOn.set(1);
     if (!entered.current && t >= entry) {
       entered.current = true;
       setEnteredAt(performance.now());
@@ -234,19 +155,9 @@ export function BootProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => TimelineStore.subscribe(INTRO_ID, render), [render]);
-  // The flight's frames for the path editor's dots: Travel every 1/30 s, take-off to rest
-  useEffect(() => {
-    const f = timeline.clips.find((c) => c.key === 'Gem flight');
-    if (!f) return;
-    const end = clipRestAt(f);
-    const travel: number[] = [];
-    for (let t = f.at; t <= end + 1e-6; t += 1 / 30) travel.push(trackValue(f, 'Travel', t) ?? Number((computeClipState(f, t).current as Record<string, unknown> | undefined)?.Travel ?? 0));
-    flightFrames.travel = travel;
-  }, [timeline]);
-
-  // A new phone width (or Grow with width) re-places the flying gem: it follows the zoom
+  // A new phone width (or Grow with width) re-renders the page at the playhead
   const fit = useFit();
-  useLayoutEffect(render, [render, timeline, tuning.stagger, tuning.look.gemSize, tuning.path, fit]);
+  useLayoutEffect(render, [render, timeline, tuning.stagger, fit]);
   useEffect(() => {
     const onResize = () => render();
     window.addEventListener('resize', onResize);
@@ -287,8 +198,8 @@ export function BootProvider({ children }: { children: ReactNode }) {
     const { timeline: tl, entryAt: entry, tuning: tn } = live.current;
     const L = tn.loading;
     const k = Math.max(1, tn.slow);
-    // The skeleton's pass (Skeleton · Loop), or the gem's turn (Loader · Gem turn)
-    const turnClip = GEM_LOADER ? 'Loader.Gem turn' : LOOP_CLIP;
+    // The skeleton's pass (Skeleton · Loop)
+    const turnClip = LOOP_CLIP;
     const turn = tl.clips.find((c) => c.key === turnClip);
     TimelineStore.pause(INTRO_ID);
     // Loaded before the skeleton was due: the page enters straight away, no skeleton
@@ -307,7 +218,7 @@ export function BootProvider({ children }: { children: ReactNode }) {
     loaded?.then(() => void (loadedAt = Math.max(performance.now(), L.hold ? minLoad : 0)));
     const turnStart = turn.at;
     const turnEnd = turn.at + turn.duration;
-    const turnValue = GEM_LOADER ? clipValue(turnClip, 'turn') : clipValue(turnClip, 'loop');
+    const turnValue = clipValue(turnClip, 'loop');
     const { duration } = TimelineStore.getTransport(INTRO_ID);
     TimelineStore.seek(INTRO_ID, 0);
     let t = 0;
@@ -338,8 +249,8 @@ export function BootProvider({ children }: { children: ReactNode }) {
           released = true;
           TimelineStore.seek(INTRO_ID, t);
         } else {
-          // The gem: another turn. The skeleton: past 1, the second pass and on (each starts by fading it all out)
-          turnValue.set(GEM_LOADER ? phase % 1 : 1 + phase);
+          // Past 1: the second pass and on (each starts by fading it all out)
+          turnValue.set(1 + phase);
         }
       } else {
         const inTurn = t >= turnStart && t < turnEnd;
@@ -358,7 +269,7 @@ export function BootProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    const loaded = preload(live.current.tuning);
+    const loaded = preload();
     // Real load: the loader runs while the page is still loading, so it starts now
     if (!reduced && live.current.tuning.loading.mode === 'page') {
       playReal(loaded);
@@ -409,8 +320,6 @@ export function BootProvider({ children }: { children: ReactNode }) {
       read: (clip: string, prop: string, i?: number) => clipValue(clip, prop, i).get(),
       values: () => DialStore.getValues(INTRO_ID),
       panel: (id: string) => DialStore.getValues(id),
-      /** The gem's angle in turns (whole numbers = facing front; the gem spin) */
-      angle: () => gemAngle.get(),
     };
   }, []);
 

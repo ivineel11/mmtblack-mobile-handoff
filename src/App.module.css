@@ -1,7 +1,7 @@
 /* A phone: the page fills the screen. A wider window (the preview): the page on a phone of the
    Preview panel's size, centred, scaled down to fit a short window. */
 /* Absolute, not fixed: Safari on iOS 26 fills its status bar with the colour of a fixed element at the top edge.
-   With none there, a Home Screen app shows the page itself behind the clock (the satin). .screen paints the page colour. */
+   With none there, a Home Screen app shows the page itself behind the clock (the backdrop). .screen paints the page colour. */
 .full { position: absolute; inset: 0; }
 .stage { position: fixed; inset: 0; display: grid; place-items: center; background: var(--stage); }
 /* Keep the phone clear of the timeline dock (App.tsx DOCK) */
@@ -27,8 +27,8 @@
 /* The page, laid out at 360 (or wider, with Grow with width below 100%) and zoomed by --k:
    type, spacing, icons and radii grow together (layout.ts) */
 .page { position: relative; zoom: var(--k, 1); }
-/* Figma "Backdrop · Satin fold": 0..560 at the top of the page, scrolling with it */
-.satin { position: absolute; top: 0; left: 0; width: 100%; height: 560px; pointer-events: none; }
+/* The backdrop (Liquid sheen): 0..560 at the top of the page, scrolling with it, where Figma has "Backdrop · Satin fold" */
+.backdrop { position: absolute; top: 0; left: 0; width: 100%; height: 560px; pointer-events: none; }
 .canvas { display: block; width: 100%; height: 100%; }
 
 /* Figma 3003:34009: the content starts 20 below the status bar (y 60); 16 px sides; the hero 32
@@ -46,8 +46,3 @@
 .body { display: flex; flex-direction: column; gap: 36px; padding: 36px 16px 0; overflow: clip; }
 /* About and Compare, one block so they slide together as the Benefits list opens (Benefits.tsx); same gap as .body */
 .belowBenefits { display: flex; flex-direction: column; gap: 36px; }
-/* Dark, with the eyebrow titles (Figma 3163:10288, then Vineel's Claude Design edit, 2026-12-05): 44 between every
-   section, from the progress card down to Compare */
-:global(:root[data-theme='dark']) .hero { gap: 44px; }
-:global(:root[data-theme='dark']) .body { gap: 44px; padding-top: 44px; }
-:global(:root[data-theme='dark']) .belowBenefits { gap: 44px; }

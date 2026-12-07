@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { blurToPixels, kernel, sheenField, SHEEN_DEFAULTS, SHEEN_H, SHEEN_W } from './sheen';
 import tuning from '../motion/tuning.tsx?raw';
-import { TOP_EDGE } from '../theme';
+import html from '../../index.html?raw';
 
 describe('Liquid sheen', () => {
   it("draws the backdrop studio's field exactly", () => {
@@ -39,18 +39,11 @@ describe('Liquid sheen', () => {
     for (const hex of [SHEEN_DEFAULTS.base, SHEEN_DEFAULTS.low, SHEEN_DEFAULTS.high]) expect(block).toContain(`default: '${hex}'`);
   });
 
-  it('is the light backdrop by default, and the golden arc stays dark mode’s (Vineel, 2026-11-29)', () => {
-    const panel = tuning.slice(tuning.indexOf("'Backdrop',"), tuning.indexOf("persist('backdrop')"));
-    const light = panel.slice(panel.indexOf('Light: {'), panel.indexOf('Dark: {'));
-    const dark = panel.slice(panel.indexOf('Dark: {'), panel.indexOf("'Liquid sheen': {"));
-    expect(light).toContain("{ value: 'sheen', label: 'Liquid sheen' }");
-    expect(light).toContain(": 'sheen',");
-    expect(dark).not.toContain("'sheen'");
-    expect(dark).toContain("backdropParam === 'satin' ? 'satin' : 'gradient'");
-    expect(tuning).toContain("light: pick(bk.Light, ['sheen', 'satin', 'gradient'] as const, 'sheen')");
+  it('is the backdrop', () => {
+    expect(tuning).toContain("'Liquid sheen': {");
   });
 
-  it('gives Safari the sheen’s ground as the light top edge', () => {
-    expect(TOP_EDGE.light).toBe(SHEEN_DEFAULTS.base.toLowerCase());
+  it('gives Safari the sheen’s ground as the top edge', () => {
+    expect(html).toContain(`<meta name="theme-color" content="${SHEEN_DEFAULTS.base.toLowerCase()}" />`);
   });
 });

@@ -1,17 +1,14 @@
 import { motion } from 'motion/react';
-import { compare, compareRows, darkCompare, type CompareRow, type CompareValue } from '../data/landing';
-import { useTheme } from '../theme';
+import { compare, compareRows, type CompareRow, type CompareValue } from '../data/landing';
 import { SECTIONS, SECTIONS_CLIP, clipStyle } from '../motion/intro';
-import { useIcon } from '../icons';
 import { SectionTitle } from './SectionTitle';
 import s_ from './CompareTable.module.css';
 
 function Value({ v, big }: { v: CompareValue; big?: boolean }) {
-  const icon = useIcon();
   if (v === true)
     return (
       <>
-        <img className={s_.tick} src={icon(big ? '/assets/icons/tick-28.svg' : '/assets/icons/tick-24.svg')} width={big ? 28 : 24} height={big ? 28 : 24} alt="" />
+        <img className={s_.tick} src={big ? '/assets/icons/tick-28.svg' : '/assets/icons/tick-24.svg'} width={big ? 28 : 24} height={big ? 28 : 24} alt="" />
         <span className="srOnly">Included</span>
       </>
     );
@@ -43,7 +40,7 @@ const groups: Group[] = compareRows.reduce<Group[]>((out, row, i) => {
  * <tbody> never let go at the end of their group.
  */
 export function CompareTable() {
-  const tiers = useTheme() === 'dark' ? darkCompare : compare;
+  const tiers = compare;
   return (
     <motion.section className={s_.section} aria-labelledby="compare-title" style={clipStyle(SECTIONS_CLIP, SECTIONS.indexOf('compare'))}>
       <SectionTitle id="compare-title" className={s_.sectionTitle}>

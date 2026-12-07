@@ -1,7 +1,7 @@
 /**
  * Container transform (Material's pattern) for the Benefits list: a list row grows into its details card and
- * shrinks back into the row, as one white surface (BenefitDetails.tsx). The desktop does the same with its benefit
- * tiles (desktop-landing/src/motion/containerTransform.ts); on the phone the surface grows straight up and down, no arc,
+ * shrinks back into the row, as one white surface (BenefitDetails.tsx). The desktop landing does the same with its
+ * benefit tiles; on the phone the surface grows straight up and down, no arc,
  * its sides coming in from the row's 328 to the carousel card's 294 (2026-12-04, Figma 3282:33359).
  *
  * One number drives everything: progress, 0 = the row, 1 = the card. A spring from the DialKit panel moves it, so a

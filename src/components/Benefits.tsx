@@ -8,8 +8,6 @@ import { EASE_OUT, s, timeScale } from '../motion/config';
 import { sampleAt, sampleTransition, type BezierFactory, type SpringFactory } from '../motion/containerTransform';
 import { benefitDetails, useBenefitDetails } from './benefitDetailsStore';
 import { predecode } from './cardPictures';
-import { useIcon } from '../icons';
-import { useTheme } from '../theme';
 import { SectionTitle } from './SectionTitle';
 import s_ from './Benefits.module.css';
 
@@ -33,8 +31,6 @@ type ListRun = { values: number[]; k: number; anims: Animation[] };
  * carousel is up; the card shrinks back into it.
  */
 export function Benefits() {
-  const icon = useIcon();
-  const theme = useTheme();
   const { reduced: still, phase } = useBoot();
   const list = useRef<HTMLDivElement>(null);
   const t = useTuning().more;
@@ -131,7 +127,7 @@ export function Benefits() {
 
   return (
     <motion.section className={s_.section} aria-labelledby="benefits-title" style={clipStyle(SECTIONS_CLIP, SECTIONS.indexOf('benefits'))} data-entry="benefits">
-      <SectionTitle id="benefits-title">{theme === 'dark' ? benefits.darkTitle : benefits.title}</SectionTitle>
+      <SectionTitle id="benefits-title">{benefits.title}</SectionTitle>
       <div ref={list} className={s_.list} style={timing}>
         <ul className={s_.rows}>
           {first.map((b) => (
@@ -154,7 +150,7 @@ export function Benefits() {
           <button type="button" className={`${s_.more} noLiga`} aria-expanded={expanded} aria-controls="more-benefits" onClick={toggle}>
             {benefits.more}
             {/* Figma's 20 gold chevron, turned down (closed) or up (open) */}
-            <img className={s_.moreChev} src={icon('/assets/icons/chev-20-gold.svg')} width={20} height={20} alt="" />
+            <img className={s_.moreChev} src="/assets/icons/chev-20-gold.svg" width={20} height={20} alt="" />
           </button>
         </div>
       </div>
@@ -221,7 +217,6 @@ function Row({ benefit: b }: { benefit: Benefit }) {
 
 /** A row's content: the icon, the title and its tag, and the chevron. The card's surface carries it too. */
 export function RowFace({ benefit: b }: { benefit: Benefit }) {
-  const icon = useIcon();
   return (
     <span className={s_.line}>
       <span className={s_.iconTitle}>
@@ -231,7 +226,7 @@ export function RowFace({ benefit: b }: { benefit: Benefit }) {
           {b.tag ? <span className={s_.tag}>{b.tag}</span> : null}
         </span>
       </span>
-      <img className="chev" src={icon('/assets/icons/chev-20.svg')} width={20} height={20} alt="" />
+      <img className="chev" src="/assets/icons/chev-20.svg" width={20} height={20} alt="" />
     </span>
   );
 }

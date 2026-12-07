@@ -28,7 +28,6 @@ exports[`copy > matches the approved copy 1`] = `
   },
   "appBarTitle": "MMTBLACK PLATINUM",
   "benefits": {
-    "darkTitle": "Membership Benefits",
     "items": [
       {
         "details": {
@@ -307,22 +306,6 @@ exports[`copy > matches the approved copy 1`] = `
       "platinum": true,
     },
   ],
-  "darkAppBarTitle": "MMTBLACK GOLD",
-  "darkCompare": {
-    "gold": {
-      "name": "Gold",
-      "note": "(your tier)",
-    },
-    "platinum": {
-      "name": "Platinum",
-      "note": "(next tier)",
-    },
-    "yours": "gold",
-  },
-  "darkMember": {
-    "tierLabel": "MMTBLACK GOLD",
-    "validity": "16 Aug 2024 - 16 Aug 2027",
-  },
   "earnings": {
     "items": [
       {
@@ -357,7 +340,6 @@ exports[`copy > matches the approved copy 1`] = `
   "goal": {
     "bookingsDone": 3,
     "bookingsTarget": 4,
-    "darkPeriodLabel": "From 16 Aug 26 till today",
     "deadline": "16 Aug 27",
     "detailsCta": "View Spend Details",
     "periodLabel": "From 16 Aug 2026 till today",

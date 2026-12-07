@@ -97,31 +97,3 @@
   transition: opacity var(--press-ms, 160ms) var(--ease-out);
 }
 .cta:active { opacity: var(--press-opacity, 0.6); }
-
-/* Dark mode (global.css), Figma 3163:10288 (Vineel, 2026-12-01). Gold: its picture under the "Warm gold" tone multiplied
-   over it (Vineel, 2026-11-29: option C of five brighter tones), its name running from gold into ivory across the word,
-   the ELIGIBILITY label lifted so it stays readable on the brighter card, dark glass chips with a lit top rim, no stroke.
-   Platinum: its own picture (the light card's) under a cool graphite tone, a silver name, the label and chips quieter,
-   a 1 px warm hairline inside and a deeper shadow. */
-:global(:root[data-theme='dark']) .card {
-  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.7);
-}
-:global(:root[data-theme='dark']) .card::after { box-shadow: none; }
-:global(:root[data-theme='dark']) .softness { mix-blend-mode: multiply; }
-:global(:root[data-theme='dark']) .softness { background: linear-gradient(180deg, #927548 0%, #66512f 100%); }
-:global(:root[data-theme='dark']) .eyebrow { color: rgba(255, 244, 228, 0.82); }
-/* Figma's gradient spans the word's own 64 px box; the name's box here is the card's 187, so the stops sit in its first 64 */
-:global(:root[data-theme='dark']) .gold .tierName { background-image: linear-gradient(93.487deg, #f0b860 0.484%, #f6ecdc 34.405%); }
-:global(:root[data-theme='dark']) .chip {
-  background: linear-gradient(180deg, rgba(255, 244, 228, 0.1) 0%, rgba(255, 244, 228, 0.06) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 244, 228, 0.12),
-    0 0 0 0.5px rgba(255, 244, 228, 0.12),
-    0 8px 15px rgba(0, 0, 0, 0.12);
-}
-:global(:root[data-theme='dark']) .platinum { box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.7), 0 8px 20px -12px rgba(0, 0, 0, 0.7); }
-:global(:root[data-theme='dark']) .platinum::after { box-shadow: inset 0 0 0 1px rgba(255, 240, 215, 0.12); }
-:global(:root[data-theme='dark']) .platinum .softness { background: linear-gradient(180deg, #3e4148 0%, #2c2e33 55%, #2c2e33 100%); }
-:global(:root[data-theme='dark']) .platinum .tierName { background-image: linear-gradient(91.904deg, #c7ddea 0.25935%, #ffffff 62.653%); }
-:global(:root[data-theme='dark']) .platinum .eyebrow { color: var(--text-secondary); }
-:global(:root[data-theme='dark']) .platinum .chip { background: rgba(255, 244, 228, 0.08); }

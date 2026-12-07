@@ -17,7 +17,7 @@ test.describe('screen', () => {
   });
 
   // iOS 26 Safari fills the status bar with the colour of a fixed or sticky element under the top edge
-  // (sampled at the centre, 4 px in). With none there, the satin shows behind the clock (Home Screen app).
+  // (sampled at the centre, 4 px in). With none there, the backdrop shows behind the clock (Home Screen app).
   test('nothing fixed or sticky sits under the status bar at the top of the page', async ({ page }) => {
     await open(page, '/');
     const pinned = await page.evaluate(() => {
@@ -117,28 +117,8 @@ test.describe('intro', () => {
     await expect.poll(box, { timeout: 12_000 }).toEqual([152, 60, 56, 56]);
   });
 
-  // Vineel's tuning (2026-11-29): the picture sits still at its right edge (Drift off). The drift is still there behind
-  // the Backdrop · Drift dial, which the live build can't switch on, so this checks the default.
-  test('dark mode: the golden arc sits still at its right edge (Backdrop · Dark: Gradient, Drift off)', async ({ page }) => {
-    await open(page, '/?bars=show&theme=dark');
-    const backdrop = page.locator('[data-backdrop="gradient"]');
-    await expect(backdrop).toHaveCount(1);
-    const state = () =>
-      backdrop.evaluate((el) => ({
-        running: el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
-        at: getComputedStyle(el.firstElementChild!).translate,
-        position: getComputedStyle(el.querySelector('[class*="image"]')!).backgroundPosition,
-      }));
-    const a = await state();
-    await page.waitForTimeout(1000);
-    const b = await state();
-    expect(a.running).toBe(0);
-    expect(b.at).toBe(a.at);
-    expect(a.position).toBe('100% 0%');
-  });
-
-  test('light mode: the Liquid sheen moves (Backdrop · Light: Liquid sheen, the default)', async ({ page }) => {
-    await open(page, '/?bars=show&theme=light');
+    test('the Liquid sheen moves', async ({ page }) => {
+    await open(page);
     await expect(page.locator('[data-backdrop="sheen"]')).toHaveCount(1);
     const clip = { x: 0, y: 140, width: 360, height: 80 }; // beside the name, above the card
     const a = await page.screenshot({ clip });
@@ -184,56 +164,6 @@ test.describe('intro', () => {
 });
 
 
-// The gem spin, the loader before the skeleton (live until 2026-12-06), still in the build with the Gold or Platinum gem:
-// ?logo=gold or ?logo=platinum (or Playback · Logo). The gem turns over the page while it loads, then flies up and lands
-// on the brand gem.
-test.describe('gem spin loader', () => {
-  test('the backdrop is in behind the gem while it turns, before the flight, with no skeleton', async ({ page }) => {
-    await page.goto('/?bars=show&logo=gold');
-    const loader = page.locator('[data-loader] > div');
-    const layer = page.locator('[data-backdrop-layer]');
-    // The loader is up (the live build holds it for the Load time) and the backdrop fades in behind it in its first 0.8 s
-    await expect(loader).toHaveCSS('opacity', '1', { timeout: 5000 });
-    // (fully in: the timeline's eased value stops a hair short of 1 while the gem turns)
-    await expect.poll(() => layer.evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 2000 }).toBeGreaterThan(0.99);
-    await expect(loader).toHaveCSS('opacity', '1'); // still turning: the gem hasn't flown yet
-    await expect(page.locator('[data-skeleton]')).toHaveCount(0);
-  });
-
-  test('lands the gem on the brand gem and hides the loader', async ({ page }) => {
-    await open(page, '/?bars=show&logo=gold');
-    await expect(page.locator('[data-brand-gem]')).toHaveCSS('opacity', '1', { timeout: 12_000 });
-    // The loader's turning gem and the flying copy are both gone
-    await expect(page.locator('[data-loader] > div')).toHaveCSS('opacity', '0');
-    await expect(page.locator('[data-flying-gem]')).toHaveCSS('opacity', '0');
-    // Where Figma puts the brand gem, as with the skeleton
-    const box = await page.locator('[data-brand-gem]').evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      return [r.x, r.y, r.width, r.height].map(Math.round);
-    });
-    expect(box).toEqual([152, 60, 56, 56]);
-  });
-
-  test('ends with everything in place: no element left faded, raised or blurred', async ({ page }) => {
-    await open(page, '/?bars=show&logo=gold');
-    await expect.poll(() => unsettled(page), { timeout: 12_000, intervals: [500] }).toEqual([]);
-  });
-
-  for (const [logo, gem] of [['gold', /\/gem-mobile@4x\.webp$/], ['platinum', /\/gem-mobile-white@4x\.webp$/]] as const) {
-    test(`?logo=${logo}: the ${logo === 'gold' ? 'cream' : 'white'} gem, in the brand and the app bar, with no beam`, async ({ page }) => {
-      await open(page, `/?bars=show&logo=${logo}`);
-      await expect(page.locator('[data-brand-gem] img')).toHaveAttribute('src', gem);
-      await expect(page.locator('[data-bar-title] img')).toHaveAttribute('src', gem);
-      await expect(page.locator('[data-brand-gem] video')).toHaveCount(0);
-    });
-  }
-
-  test('the older ?loader=gem link still opens the gem spin', async ({ page }) => {
-    await page.goto('/?bars=show&loader=gem');
-    await expect(page.locator('[data-loader] > div')).toHaveCSS('opacity', '1', { timeout: 5000 });
-    await expect(page.locator('[data-skeleton]')).toHaveCount(0);
-  });
-});
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
@@ -243,18 +173,16 @@ test.describe('reduced motion', () => {
     await expect(page.locator('[data-brand-gem] video')).toHaveCount(0);
   });
 
-  for (const [theme, backdrop] of [['light', 'sheen'], ['dark', 'gradient']]) {
-    test(`shows the settled page at once, with the ${backdrop} backdrop still (${theme} mode)`, async ({ page }) => {
-      await open(page, `/?bars=show&theme=${theme}`);
-      await expect(page.locator(`[data-backdrop="${backdrop}"]`)).toHaveCount(1);
-      expect(await unsettled(page)).toEqual([]);
-      // No skeleton: the page is simply there
-      await expect(page.locator('[data-skeleton]')).toHaveCSS('visibility', 'hidden');
-      const clip = { x: 0, y: 140, width: 360, height: 80 };
-      const a = await page.screenshot({ clip });
-      await page.waitForTimeout(1000);
-      const b = await page.screenshot({ clip });
-      expect(a.equals(b)).toBe(true);
-    });
-  }
+  test('shows the settled page at once, with the Liquid sheen still', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('[data-backdrop="sheen"]')).toHaveCount(1);
+    expect(await unsettled(page)).toEqual([]);
+    // No skeleton: the page is simply there
+    await expect(page.locator('[data-skeleton]')).toHaveCSS('visibility', 'hidden');
+    const clip = { x: 0, y: 140, width: 360, height: 80 };
+    const a = await page.screenshot({ clip });
+    await page.waitForTimeout(1000);
+    const b = await page.screenshot({ clip });
+    expect(a.equals(b)).toBe(true);
+  });
 });

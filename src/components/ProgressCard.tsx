@@ -3,8 +3,6 @@ import { RollingNumber } from './RollingNumber';
 import { goal, headline, inr } from '../data/landing';
 import { NUMBERS, NUMBERS_CLIP, SECTIONS, SECTIONS_CLIP, clipStyle, clipValue } from '../motion/intro';
 import { useTuning } from '../motion/tuning';
-import { useIcon } from '../icons';
-import { useTheme } from '../theme';
 import s_ from './ProgressCard.module.css';
 
 /**
@@ -15,8 +13,7 @@ import s_ from './ProgressCard.module.css';
  * land together). The headline amount stays still.
  */
 export function ProgressCard() {
-  const icon = useIcon();
-  const periodLabel = useTheme() === 'dark' ? goal.darkPeriodLabel : goal.periodLabel;
+  const periodLabel = goal.periodLabel;
   const spendPct = (goal.spendDone / goal.spendTarget) * 100;
   const { numbers, numbersOn } = useTuning();
   // Numbers · Roll up off: the final values as plain text and the bars full, nothing moves
@@ -49,7 +46,7 @@ export function ProgressCard() {
       <div className={s_.details}>
         <div className={s_.meter}>
           <p className={s_.period} data-bone="box">
-            <img src={icon('/assets/icons/calendar-20.svg')} width={20} height={20} alt="" />
+            <img src="/assets/icons/calendar-20.svg" width={20} height={20} alt="" />
             {periodLabel}
           </p>
           <div className={s_.tracks}>
@@ -101,7 +98,7 @@ export function ProgressCard() {
         <div className={s_.linkRow}>
           <a className={`${s_.link} hit`} href="#spend-details" data-bone="text">
             {goal.detailsCta}
-            <img className="chev" src={icon('/assets/icons/chev-18-gold.svg')} width={18} height={18} alt="" />
+            <img className="chev" src="/assets/icons/chev-18-gold.svg" width={18} height={18} alt="" />
           </a>
         </div>
       </div>

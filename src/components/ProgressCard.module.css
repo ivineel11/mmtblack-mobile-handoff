@@ -15,7 +15,7 @@
   z-index: -1;
   border-radius: inherit;
   /* Figma fills: white 50% over --glass (white 74%) → 87% white. Figma's background blur is left
-     out: no backdrop-filter over the moving satin (CLAUDE.md, performance). */
+     out: no backdrop-filter over the moving backdrop (README, performance). */
   background: var(--progress-fill);
   box-shadow: var(--shadow-card), var(--progress-edge);
 }

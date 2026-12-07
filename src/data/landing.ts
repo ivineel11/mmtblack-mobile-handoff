@@ -9,12 +9,6 @@ export const member = {
   tier: 'Platinum',
 };
 
-/** Dark mode's header, Vineel's Gold Dark frame (Figma 3163:10288, 2026-12-01): a Gold member, no name */
-export const darkMember = {
-  tierLabel: 'MMTBLACK GOLD',
-  validity: '16 Aug 2024 - 16 Aug 2027',
-};
-
 export const goal = {
   spendTarget: 200000,
   spendDone: 93696,
@@ -23,8 +17,6 @@ export const goal = {
   /** The headline's date: Figma 3113:710 keeps the short year here */
   deadline: '16 Aug 27',
   periodLabel: 'From 16 Aug 2026 till today',
-  /** Dark mode's period chip (Figma 3163:10288 keeps the short year) */
-  darkPeriodLabel: 'From 16 Aug 26 till today',
   detailsCta: 'View Spend Details',
 };
 
@@ -54,7 +46,7 @@ export const headline: { text: string; gold?: true; breakAfter?: true }[] = [
 
 export const earnings = {
   title: 'Earnings and Savings',
-  /** Figma 3280:24052 (light; no dark frame has it) */
+  /** Figma 3280:24052 */
   period: 'From 28 Jan 2025 till today',
   total: 2042,
   totalLabel: 'earned and saved',
@@ -67,7 +59,7 @@ export const earnings = {
 export type Benefit = {
   id: string;
   title: string;
-  /** Figma's 36 × 36 gold render (3282:33393, 2026-12-04), the same in light and dark mode */
+  /** Figma's 36 × 36 gold render (3282:33393, 2026-12-04) */
   icon: string;
   /** Under the title (Figma's Tag, 4 below it); Figma hides Flight's "Used 2 times" since 2026-12-04 */
   tag?: string;
@@ -100,8 +92,6 @@ export type BenefitDetails = {
 
 export const benefits = {
   title: 'Your Membership Benefits',
-  /** Dark mode's eyebrow title (Figma 3163:10288, drawn uppercase) */
-  darkTitle: 'Membership Benefits',
   items: [
     // Figma 3282:33393 (2026-12-04): F&B, Flight and Meal show; Hotel credits, Early check-in, Holiday Gift Cards, Cab
     // and Priority Customer Support behind View more benefits (3282:32502; the two new ones since 2026-12-07). Each row's card is from section 3064:5900: F&B 3054:5493 (F&B and Spa in place of Guaranteed
@@ -190,8 +180,8 @@ export const benefits = {
     },
     {
       // Figma 3336:19942 (row) and 3336:20655 (card in focus), section 3339:20996 "New Benefits" (2026-12-07). The stack
-      // of cards: 256 × 285 in the middle of the #f3faff frame in focus (364 tall), 208 × 231.6 beside it (3336:20637);
-      // warm onyx round it in dark mode. Figma's title says "than": "that", Vineel's fix (2026-12-07)
+      // of cards: 256 × 285 in the middle of the #f3faff frame in focus (364 tall), 208 × 231.6 beside it (3336:20637).
+      // Figma's title says "than": "that", Vineel's fix (2026-12-07)
       id: 'holiday-gift-cards',
       title: 'Holiday Gift Cards worth ₹7,500',
       icon: '/assets/icons/benefit-gift@4x.webp',
@@ -201,7 +191,7 @@ export const benefits = {
           srcSet: '/assets/benefits/gift-cards-512.webp 512w, /assets/benefits/gift-cards-768.webp 768w',
           width: 256,
           height: 285,
-          ground: 'var(--gift-ground)', // #f3faff; dark mode's frame colour in dark (global.css)
+          ground: 'var(--gift-ground)', // #f3faff (global.css)
           short: 0.8125, // 208 / 256
         },
         title: 'Gift cards that can help save more on your next holiday',
@@ -274,13 +264,6 @@ export const compare = {
   yours: 'platinum' as 'gold' | 'platinum',
 };
 
-/** Dark mode's header row (Figma 3163:10288): the Gold member's tier highlighted */
-export const darkCompare: Omit<typeof compare, 'title' | 'head'> = {
-  gold: { name: 'Gold', note: '(your tier)' },
-  platinum: { name: 'Platinum', note: '(next tier)' },
-  yours: 'gold',
-};
-
 export const compareRows: CompareRow[] = [
   { kind: 'band', title: 'Assured myCash', note: '(credited after payment)' },
   { kind: 'row', label: 'On Flight Bookings', gold: '0.5%', platinum: '0.75%', rule: true },
@@ -306,7 +289,6 @@ export const compareRows: CompareRow[] = [
 
 /** The scrolled state's app bar title (Figma 3003:34451, Top App Bar): the brand's tier line */
 export const appBarTitle = member.tierLabel;
-export const darkAppBarTitle = darkMember.tierLabel;
 
 /** The floating button (Figma 3298:5553 "Floating Button Implementation", 3259:20363): a tap scrolls to the benefits */
 export const floatingButton = {

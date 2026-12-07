@@ -1,13 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from 'motion/react';
-import { appBarTitle, darkAppBarTitle } from '../data/landing';
-import { useTheme } from '../theme';
+import { appBarTitle } from '../data/landing';
 import { useBoot } from '../motion/Boot';
 import { LOGO_STILL } from '../motion/loader';
 import { toMotion, useTuning } from '../motion/tuning';
 import { scrollerRef, useFit } from '../layout';
 import { StatusBar } from './SystemBars';
-import { useIcon } from '../icons';
 import s_ from './AppBar.module.css';
 
 /** The brand's tier line (MMTBLACK PLATINUM under the name): the title appears once it has passed under the bar */
@@ -27,14 +25,13 @@ function contentTop(el: HTMLElement) {
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 /**
- * The status bar and top app bar (Figma 3003:34451, Top App Bar). Transparent over the satin at
+ * The status bar and top app bar (Figma 3003:34451, Top App Bar). Transparent over the backdrop at
  * the top of the page, so the page shows through; as the page scrolls underneath they fill
  * white (App bar · Fill from / to), and the logo with MMTBLACK PLATINUM appears in the middle
  * of the bar once the brand's own MMTBLACK PLATINUM has scrolled under it. The back arrow
  * stays put throughout.
  */
 export function AppBar({ bars }: { bars: boolean }) {
-  const icon = useIcon();
   const { appBar: a } = useTuning();
   const { reduced } = useBoot();
   const fit = useFit();
@@ -94,7 +91,7 @@ export function AppBar({ bars }: { bars: boolean }) {
       {bars ? <StatusBar /> : null}
       <div className={s_.bar}>
         <a className={`${s_.back} hit`} href="#back" aria-label="Back">
-          <img src={icon('/assets/icons/back.svg')} width={24} height={24} alt="" />
+          <img src="/assets/icons/back.svg" width={24} height={24} alt="" />
         </a>
         <Title progress={progress} rise={reduced ? 0 : a.rise} blur={reduced ? 0 : a.blur} />
       </div>
@@ -105,12 +102,11 @@ export function AppBar({ bars }: { bars: boolean }) {
 function Title({ progress, rise, blur }: { progress: MotionValue<number>; rise: number; blur: number }) {
   const ty = useTransform(progress, (p) => (1 - p) * rise);
   const filter = useTransform(progress, (p) => (blur && p < 0.999 ? `blur(${(1 - p) * blur}px)` : 'none'));
-  const theme = useTheme();
   // The brand block already says this to a screen reader
   return (
     <motion.p className={s_.title} style={{ opacity: progress, y: ty, filter }} aria-hidden="true" data-bar-title="">
       <img src={LOGO_STILL} width={24} height={24} alt="" />
-      <span>{theme === 'dark' ? darkAppBarTitle : appBarTitle}</span>
+      <span>{appBarTitle}</span>
     </motion.p>
   );
 }

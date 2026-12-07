@@ -6,7 +6,7 @@ import tuning from './tuning.tsx?raw';
 // The Skeleton panel's defaults (tuning.tsx) and the Loop clip's length (intro.ts): Vineel's tuning pasted 2026-12-06
 const T: BoneTiming = { stagger: 0.05, fadeIn: 0.6, ease: [0.23, 1, 0.32, 1], between: 0.3, loop: true };
 const P = INTRO_SKELETON.Skeleton.Loop.duration;
-const N = 24; // the most bones on a first screen (light mode has 23 at 360 × 800, dark 22)
+const N = 24; // the most bones on a first screen (23 at 360 × 800)
 
 describe('the skeleton panel', () => {
   it("starts on Vineel's tuning", () => {

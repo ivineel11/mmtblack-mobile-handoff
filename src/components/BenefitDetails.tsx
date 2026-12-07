@@ -913,7 +913,7 @@ function CardFace({ details, id, inert, sync, onClose, refs }: { details: Detail
   return (
     <div className={s_.card} inert={inert}>
       <div className={s_.media}>
-        {/* A picture that sits in its frame shows the frame's own colour round it (a token, so dark mode has its own) */}
+        {/* A picture that sits in its frame shows the frame's own colour round it (a token in global.css) */}
         <div ref={refs.frame} className={s_.frame} style={details.image.ground ? { background: details.image.ground } : undefined}>
           <img
             ref={refs.picture}

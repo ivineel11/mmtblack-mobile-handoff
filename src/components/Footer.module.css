@@ -1,5 +1,5 @@
 /* Figma 3326:3051: 24 below Compare, a centred row 18 tall, 8 between the links and the 4 px dot.
-   Links: Lato Regular 12 / 18, #008cff (dark: a lighter blue, global.css --footer-link). Dot: #d8d8d8. */
+   Links: Lato Regular 12 / 18, #008cff (global.css --footer-link). Dot: #d8d8d8. */
 .footer {
   display: flex;
   align-items: center;

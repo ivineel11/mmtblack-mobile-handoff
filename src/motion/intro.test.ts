@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { computeStaticTimeline, parseTimelineConfig } from 'dialkit/timeline';
-import { BRAND_CLIP, BRAND_LINES, BUTTON_IN_CLIP, BUTTON_OPEN_CLIP, FAMILY_SIZE, INTRO, INTRO_GEM, INTRO_ID, INTRO_SKELETON, LOOP_CLIP, NUMBERS, NUMBERS_CLIP, PARSED, SECTIONS, SECTIONS_CLIP, SKELETON_OUT_CLIP, clipRestAt, clipSettledAt, clipValue, sample, trackValue } from './intro';
+import { computeStaticTimeline } from 'dialkit/timeline';
+import { BRAND_CLIP, BRAND_LINES, BUTTON_IN_CLIP, BUTTON_OPEN_CLIP, FAMILY_SIZE, INTRO, INTRO_ID, INTRO_SKELETON, LOOP_CLIP, NUMBERS, NUMBERS_CLIP, PARSED, SECTIONS, SECTIONS_CLIP, SKELETON_OUT_CLIP, clipSettledAt, clipValue, sample } from './intro';
 import tuning from './tuning.tsx?raw';
 
 const clips = computeStaticTimeline(PARSED, {}).clips;
@@ -11,10 +11,9 @@ const clip = (key: string) => {
   return c;
 };
 
-// The skeleton (Vineel, 2026-12-06), the default loader: one pass of it, then it fades out as the page comes in;
-// nothing flies in. The gem spin is the other loader, its own timeline (below).
+// The skeleton (Vineel, 2026-12-06), the loader: one pass of it, then it fades out as the page comes in; nothing flies in.
 describe('skeleton', () => {
-  it('is the default, and has no gem loader or flight in it', () => {
+  it('is the intro, and has no gem loader or flight in it', () => {
     expect(INTRO).toBe(INTRO_SKELETON);
     expect(clips.map((c) => c.group ?? c.key)).not.toContain('Loader');
     expect(clips.map((c) => c.key)).not.toContain('Gem flight');
@@ -68,64 +67,7 @@ describe('timing', () => {
     expect(INTRO_ID).toBe('mmtblack-mobile:intro:v1');
     expect(tuning).toContain('id: `mmtblack-mobile:${id}:v1`');
     const panels = [...tuning.matchAll(/persist\('([\w-]+)'\)/g)].map((m) => m[1]);
-    // The gem spin's panels (flight-path, gem-spin, loader-look) keep their ids from before the skeleton, so its tuning
-    // comes back with it
-    expect([...new Set(panels)]).toEqual(['flight-path', 'preview', 'skeleton', 'gem-spin', 'loader-look', 'stagger', 'numbers', 'app-bar', 'press', 'more-benefits', 'benefit-details', 'satin', 'backdrop', 'tier-theme', 'floating-button']);
-  });
-});
-
-// The gem spin (live until 2026-12-06, now ?loader=gem or Playback · Loader): main's timeline as it was, Vineel's tuning,
-// under its own saved-settings id (intro.ts)
-describe('gem spin', () => {
-  const gemClips = computeStaticTimeline(parseTimelineConfig(INTRO_GEM), {}).clips;
-  const gem = (key: string) => {
-    const c = gemClips.find((x) => x.key === key);
-    if (!c) throw new Error(`No clip ${key}`);
-    return c;
-  };
-  const flight = gem('Gem flight');
-
-  it('keeps the key moments of the intro (Vineel, 2026-11-27)', () => {
-    expect(gem('Loader.Gem in').at).toBe(0);
-    expect(gem('Loader.Gem turn').duration).toBe(1.8);
-    expect(flight.at).toBe(2.15);
-    expect(gem('Brand.Name, tier, validity').at).toBe(2.6);
-    expect(gem('Sections.Spend → Compare').at).toBe(2.95);
-    expect(gem('Numbers.Spends, bookings').at).toBe(2.95);
-    expect(gem(BUTTON_IN_CLIP).at).toBe(4.3);
-    expect(gem(BUTTON_OPEN_CLIP).at).toBe(4.7);
-    expect(INTRO_GEM.duration).toBe(5.5);
-    expect(gemClips.map((c) => c.group ?? c.key)).not.toContain('Skeleton');
-  });
-
-  it('keeps every clip where it was tuned', () => {
-    expect(gemClips.map((c) => ({ clip: c.key, at: c.at, duration: c.duration }))).toMatchSnapshot();
-  });
-
-  it('enters everything after the gem has started to land', () => {
-    for (const c of gemClips) {
-      if (/^(Brand|Sections)\./.test(c.key)) expect(c.at).toBeGreaterThan(flight.at);
-    }
-  });
-
-  it('runs the spring until it is truly at rest, then sits exactly on the brand gem', () => {
-    const rest = clipRestAt(flight);
-    // At true rest it is within a third of a pixel over a ~300 px flight...
-    expect(Math.abs(1 - (trackValue(flight, 'Travel', rest) ?? 0)) * 300).toBeLessThan(0.3);
-    // ...and from then on exactly in place
-    expect(trackValue(flight, 'Travel', rest + 0.001)).toBe(1);
-    expect(trackValue(flight, 'Travel', flight.at)).toBe(0);
-  });
-
-  it('overshoots a little and comes back (the landing bounce)', () => {
-    let peak = 0;
-    for (let t = flight.at; t < clipRestAt(flight); t += 1 / 120) peak = Math.max(peak, trackValue(flight, 'Travel', t) ?? 0);
-    expect(peak).toBeGreaterThan(1);
-    expect(peak).toBeLessThan(1.1);
-  });
-
-  it('never ends any clip before DialKit thinks it has settled', () => {
-    for (const c of gemClips) expect(clipRestAt(c)).toBeGreaterThanOrEqual(clipSettledAt(c));
+    expect([...new Set(panels)]).toEqual(['preview', 'skeleton', 'stagger', 'numbers', 'app-bar', 'press', 'more-benefits', 'benefit-details', 'backdrop', 'floating-button']);
   });
 });
 

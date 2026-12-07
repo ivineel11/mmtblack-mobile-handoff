@@ -65,7 +65,7 @@ test.describe('360 details', () => {
   // Figma 3113:710 (2026-12-04): the full year in the header and the period chip (the headline keeps Figma's 16 Aug 27),
   // and the spend rail and booking segments one flat gold
   test('light mode: the dates in full and the rails flat gold', async ({ page }) => {
-    await open(page, '/?bars=show&theme=light');
+    await open(page);
     await expect(page.locator('header p').last()).toHaveText('16 Aug 2024 - 16 Aug 2027');
     await expect(page.locator('header p').last()).toHaveCSS('font-weight', '400');
     await expect(page.locator(`${sel.progress} [class*="period"]`)).toHaveText('From 16 Aug 2026 till today');

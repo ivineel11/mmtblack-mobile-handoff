@@ -6,7 +6,5 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
-    // Stylesheets read as text (`?raw`): the dark palette's contrast checks (src/theme.test.ts)
-    css: { include: [/\.css\?raw$/] },
   },
 });

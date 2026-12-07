@@ -1,7 +1,6 @@
 import { motion } from 'motion/react';
 import { earnings, inr } from '../data/landing';
 import { SECTIONS, SECTIONS_CLIP, clipStyle } from '../motion/intro';
-import { useIcon } from '../icons';
 import { SectionTitle } from './SectionTitle';
 import s_ from './Earnings.module.css';
 
@@ -11,7 +10,6 @@ import s_ from './Earnings.module.css';
  * bar on the timeline), with the total and the split cards already in place.
  */
 export function Earnings() {
-  const icon = useIcon();
   return (
     <motion.section className={s_.section} aria-labelledby="earnings-title" style={clipStyle(SECTIONS_CLIP, SECTIONS.indexOf('earnings'))} data-entry="earnings">
       <SectionTitle id="earnings-title">{earnings.title}</SectionTitle>
@@ -30,14 +28,14 @@ export function Earnings() {
               <a className={s_.earnCard} href={`#${item.id}`} data-bone="box">
                 <span className={s_.earnMain}>
                   <span className={s_.icon}>
-                    <img className={item.coin ? s_.coin : undefined} src={icon(item.icon)} width={item.coin ? 21 : 24} height={item.coin ? 21 : 24} alt="" />
+                    <img className={item.coin ? s_.coin : undefined} src={item.icon} width={item.coin ? 21 : 24} height={item.coin ? 21 : 24} alt="" />
                   </span>
                   <span className={s_.earnText}>
                     <span className={s_.earnAmount}>{inr(item.amount)}</span>
                     <span className={s_.earnLabel}>{item.label}</span>
                   </span>
                 </span>
-                <img className="chev" src={icon('/assets/icons/chev-20.svg')} width={20} height={20} alt="" />
+                <img className="chev" src="/assets/icons/chev-20.svg" width={20} height={20} alt="" />
               </a>
             </div>
           ))}

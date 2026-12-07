@@ -337,13 +337,13 @@ test.describe('benefit details carousel, reduced motion', () => {
   });
 });
 
-// Light mode's Liquid sheen holds still while a card is open (under the scrim) and moves again once it has closed, as
-// the satin did. A tall screen keeps the sheen in view with the list, so it isn't simply paused for being off screen.
+// The Liquid sheen holds still while a card is open (under the scrim) and moves again once it has closed. A tall
+// screen keeps the sheen in view with the list, so it isn't simply paused for being off screen.
 test.describe('benefit details carousel over the Liquid sheen', () => {
   test.use({ viewport: { width: 360, height: 1400 } });
 
   test('the sheen holds still under the open card and moves again once it has closed', async ({ page }) => {
-    await open(page, '/?bars=show&theme=light');
+    await open(page);
     const section = page.locator('section[aria-labelledby="benefits-title"]');
     await expect(section).toHaveCSS('transform', 'none', { timeout: 10_000 });
     const sheen = page.locator('[data-backdrop="sheen"]');

@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 /**
  * Which benefit's details card is in focus, and the list row it grows from. The row (Benefits.tsx) opens the carousel,
  * the carousel (BenefitDetails.tsx) moves the focus as it is swiped and closes it, and App.tsx reads it to hold the page
- * still behind it. Same shape as the desktop's pop-up store (desktop-landing/src/components/benefitDialogStore.ts).
+ * still behind it. Same shape as the desktop landing's pop-up store.
  *
  * `id` is the card in focus (its row stays empty while the carousel is up); `from` is the row tapped to open it, and
  * `session` changes only when the carousel opens again.

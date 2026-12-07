@@ -5,7 +5,7 @@ import s from './SheenBackdrop.module.css';
 const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 /**
- * Animated Liquid sheen at the top of the page, in the Satin fold's place: the same 560 px frame,
+ * Animated Liquid sheen at the top of the page, where Figma has its satin still: a 560 px frame,
  * scrolling with the content and fading into the page. As in the studio, the field is zoomed 6 %
  * so its soft edges stay outside the frame. Pauses when the tab is hidden or the sheen has
  * scrolled out of view, and holds still under prefers-reduced-motion.

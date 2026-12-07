@@ -1,0 +1,65 @@
+name: Tests
+
+# Typecheck, unit tests and Playwright screenshot/behaviour tests on every pull request and every push to main. Run it
+# by hand with "Update screenshots" ticked to remake the reference images on this runner and commit them to the branch
+# (text renders slightly differently on a Mac or another Linux machine, so they are only made and compared here).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update_screenshots:
+        description: Remake the reference screenshots and commit them to this branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The branch itself (not the pull request's merge commit), so new reference images can be pushed to it
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Are there reference screenshots yet?
+        id: refs
+        run: echo "missing=$([ -d e2e/__screenshots__ ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+      - name: Screenshot and behaviour tests
+        if: ${{ !inputs.update_screenshots && steps.refs.outputs.missing == 'false' }}
+        run: npm run test:e2e
+      - name: Make or remake reference screenshots
+        if: ${{ inputs.update_screenshots || steps.refs.outputs.missing == 'true' }}
+        run: |
+          npm run test:e2e:update
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/__screenshots__
+          git diff --cached --quiet || git commit -m "Make reference screenshots on the GitHub runner"
+          git push
+      - name: Keep the report when something fails
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14
