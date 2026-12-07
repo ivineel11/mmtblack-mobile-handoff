@@ -23,6 +23,15 @@ The MMTBLACK member landing for phones, light theme: a Platinum member in the re
 
 Not in this build: dark mode, the tier colour themes, the earlier gem loaders, and the desktop landing.
 
+## Links
+
+| Link | What it is |
+| --- | --- |
+| https://mmtblack-mobile-handoff.vercel.app | **Live:** the page as it should ship. No tuning tools; every motion value from `src/spec/motion.ts`. |
+| https://mmtblack-mobile-handoff.vercel.app/inspect/ | **Inspect:** the same page with the tuning panel (top right) and the intro timeline (bottom). Scrub the intro, slow it down, or open any value. Changes stay in your browser only. |
+
+Open them on a phone for the real feel. On a computer the page shows inside a preview phone. Both links deploy from `main` on every push (Vercel project `mmtblack-mobile-handoff`, Node 22). Vercel runs the unit tests first, and a failing test stops the deploy. `npm run build:links` makes both into `dist/` locally.
+
 ## Run it
 
 Needs Node 20 or newer (22 recommended).
