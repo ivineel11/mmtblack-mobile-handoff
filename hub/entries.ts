@@ -30,12 +30,9 @@ export type Entry = {
   anchor: string;
   title: string;
   when: string;
-  figma: [label: string, node: string][];
   summary: string;
   /** hub/public/clips/<clip>-1x.mp4 and -4x.mp4 */
   clip: string;
-  /** What the clip shows, when it is not the whole screen */
-  clipNote?: string;
   rows: Row[];
 };
 
@@ -67,9 +64,8 @@ export const ENTRIES: Entry[] = [
   {
     n: 1,
     anchor: '1-loading-the-skeleton',
-    title: 'Loading: the skeleton',
+    title: 'Loading: Skeleton',
     when: 'Page load',
-    figma: [['Landing', '3003:34009']],
     summary:
       'Grey bones cascade in over pale cards, in reading order, and repeat while the page loads. Once loaded, the skeleton finishes its pass twice as fast, and each bone fades out as its own content comes in. The live design holds it for at least 4.9 s on every visit.',
     clip: 'loading',
@@ -90,13 +86,11 @@ export const ENTRIES: Entry[] = [
   {
     n: 2,
     anchor: '2-the-intro-brand-and-sections',
-    title: 'The intro: brand and sections',
+    title: 'The Intro: Brand & Sections',
     when: 'Once loaded',
-    figma: [['Landing', '3003:34009']],
     summary:
       'The logo, name, tier and validity rise in one after another, then the five sections, each as one piece. Each fades in, rises and sharpens from a 4 px blur. Sections below the first screen enter too, so the page is complete before any scroll.',
     clip: 'intro',
-    clipNote: 'Without the skeleton (?load=0)',
     rows: [
       ['Brand', clip(INTRO.Brand['Gem, name, tier, validity']), "INTRO.Brand['Gem, name, tier, validity']"],
       ['Between brand items', ms(STAGGER.brand), 'STAGGER.brand'],
@@ -107,13 +101,11 @@ export const ENTRIES: Entry[] = [
   {
     n: 3,
     anchor: '3-numbers-roll-up',
-    title: 'Numbers roll up',
+    title: 'Numbers Roll Up',
     when: 'Once loaded',
-    figma: [['Progress card', '3003:34009']],
     summary:
       'Completed Spends, then Completed Bookings, roll each digit up to its value while its bar fills, so the number and the bar land together. The headline amount stays still.',
     clip: 'numbers',
-    clipNote: 'The progress card, from the intro',
     rows: [
       ['Roll', clip(INTRO.Numbers['Spends, bookings']), "INTRO.Numbers['Spends, bookings']"],
       ['Bookings after Spends', ms(STAGGER.numbers), 'STAGGER.numbers'],
@@ -123,13 +115,11 @@ export const ENTRIES: Entry[] = [
   {
     n: 4,
     anchor: '4-the-liquid-sheen-backdrop',
-    title: 'The Liquid sheen backdrop',
+    title: 'The Liquid Sheen Backdrop',
     when: 'Always',
-    figma: [['Landing', '3003:34009']],
     summary:
       'A soft champagne sheen drifts slowly behind the top of the page and fades into the page colour. It is a small canvas field scaled up; it pauses off screen, under an open benefit card and with reduced motion.',
     clip: 'sheen',
-    clipNote: 'The top of the screen',
     rows: [
       ['Speed', String(BACKDROP.sheen.speed), 'BACKDROP.sheen.speed'],
       ['Scale', `${BACKDROP.sheen.scaleX} × ${BACKDROP.sheen.scaleY}`, 'BACKDROP.sheen.scaleX, scaleY'],
@@ -144,24 +134,18 @@ export const ENTRIES: Entry[] = [
   {
     n: 5,
     anchor: '5-the-light-beam-logo',
-    title: 'The light beam logo',
+    title: 'The Light Beam Logo',
     when: 'Always',
-    figma: [['Brand', '3003:34009']],
     summary:
       'A short video loop of light crossing the logo plays over its still, which is the loop’s first frame, so nothing jumps when it starts. Safari plays the HEVC (.mov), other browsers the WebM. With reduced motion only the still shows.',
     clip: 'logo',
-    clipNote: 'The logo tile',
     rows: [['Files', 'logo-beam.mov, logo-beam.webm, logo-beam@4x.webp', 'public/assets/logo/']],
   },
   {
     n: 6,
     anchor: '6-app-bar-on-scroll',
-    title: 'App bar on scroll',
+    title: 'App Bar On Scroll',
     when: 'Scroll',
-    figma: [
-      ['Top', '3003:34009'],
-      ['Scrolled', '3003:34451'],
-    ],
     summary:
       'Clear over the backdrop at the top; it fills white as the page scrolls under it. Once the tier line has passed under the bar, the small logo and MMTBLACK PLATINUM fade into its middle, following the scroll, and go again on the way up.',
     clip: 'app-bar',
@@ -175,13 +159,11 @@ export const ENTRIES: Entry[] = [
   {
     n: 7,
     anchor: '7-press-and-hover',
-    title: 'Press and hover',
+    title: 'Press and Hover',
     when: 'Touch, mouse',
-    figma: [],
     summary:
       'Cards and benefit rows scale down a little while pressed; links dim; the earnings tiles also tint. With a mouse, chevrons nudge right on hover. Hover applies only on devices that really hover, so a tap never leaves it stuck on.',
     clip: 'press',
-    clipNote: 'The earnings tiles, pressed',
     rows: [
       ['Cards and rows, pressed', `scale ${PRESS.scale}, ${ms(PRESS.ms)}`, 'PRESS.scale, ms'],
       ['Links, pressed', `opacity ${PRESS.rowOpacity}`, 'PRESS.rowOpacity'],
@@ -193,12 +175,8 @@ export const ENTRIES: Entry[] = [
   {
     n: 8,
     anchor: '8-view-more-benefits',
-    title: 'View more benefits',
+    title: 'View More Benefits',
     when: 'Tap',
-    figma: [
-      ['Closed', '3282:32933'],
-      ['Open', '3282:32502'],
-    ],
     summary:
       'The list grows from three rows to eight on one spring, and the sections below glide down with it. The new rows fade and rise in one after another; the chevron turns. Closing, the rows fade out together and the list shrinks back on a quicker spring.',
     clip: 'view-more',
@@ -215,13 +193,8 @@ export const ENTRIES: Entry[] = [
   {
     n: 9,
     anchor: '9-benefit-card-open',
-    title: 'Benefit card: open',
+    title: 'Benefit Card: Open',
     when: 'Tap a benefit row',
-    figma: [
-      ['Cards', '3064:5900'],
-      ['Interaction', '3282:33359'],
-      ['Scrim', '3282:30412'],
-    ],
     summary:
       'The row grows into its card: one box travels from the row to the card on one spring, while the row’s content fades out and the card’s fades in. The cards beside it slide in. The scrim’s 4 px blur comes up only once the card has landed.',
     clip: 'card-open',
@@ -238,9 +211,8 @@ export const ENTRIES: Entry[] = [
   {
     n: 10,
     anchor: '10-benefit-carousel-swipe',
-    title: 'Benefit carousel: swipe',
+    title: 'Benefit Carousel: Swipe',
     when: 'Swipe, arrow keys, tap a side card',
-    figma: [['Interaction', '3282:33359']],
     summary:
       'The cards follow the finger 1:1; the card leaving focus shrinks as the next one grows. On release the row settles on a spring that carries the finger’s speed: a short, slow drag springs back, a flick goes on one card. A tap on a side card brings it into focus.',
     clip: 'swipe',
@@ -256,13 +228,11 @@ export const ENTRIES: Entry[] = [
   {
     n: 11,
     anchor: '11-benefit-card-close',
-    title: 'Benefit card: close',
+    title: 'Benefit Card: Close',
     when: 'Okay, Got It, scrim, Escape, pull down',
-    figma: [['Interaction', '3282:33359']],
     summary:
       'The card shrinks back into the row of the card in focus, the open in reverse on a quicker spring. Pulled down, it shrinks and the scrim lightens; let go past the distance, or flick, and it closes, otherwise it springs back. Focus returns to the row.',
     clip: 'close',
-    clipNote: 'Okay, Got It; then a short pull and a long one',
     rows: [
       ['Close', transition(D.close), 'BENEFIT_DETAILS.close'],
       ['Side cards out', ms(D.sides.outMs), 'BENEFIT_DETAILS.sides.outMs'],
@@ -276,16 +246,10 @@ export const ENTRIES: Entry[] = [
   {
     n: 12,
     anchor: '12-floating-button-entrance',
-    title: 'Floating button: entrance',
+    title: 'Floating Button: Entrance',
     when: 'Once loaded',
-    figma: [
-      ['Button', '3298:5553'],
-      ['Open', '3259:20363'],
-      ['Minimized', '3259:20804'],
-    ],
     summary: 'It slides up from below the screen as the arrow circle, then opens on screen to Explore New Benefits a beat before the slide has settled. Its label fades in over the later part of the open.',
     clip: 'fab-entrance',
-    clipNote: 'The bottom of the screen, from the intro',
     rows: [
       ['Slide in', clip(INTRO['Floating button']['Slide in']), "INTRO['Floating button']['Slide in']"],
       ['Open', clip(INTRO['Floating button'].Expand), "INTRO['Floating button'].Expand"],
@@ -295,9 +259,8 @@ export const ENTRIES: Entry[] = [
   {
     n: 13,
     anchor: '13-floating-button-scroll-away-and-back',
-    title: 'Floating button: scroll away and back',
+    title: 'Floating Button: Scroll Away & Back',
     when: 'Scroll',
-    figma: [['Button', '3298:5553']],
     summary:
       'Once the page scrolls, it slides down off the screen on a quick spring and comes back at the top on a softer one. It stops coming back after two returns, once a benefit row has been tapped, or after its own tap. A reload brings it back.',
     clip: 'fab-scroll',
@@ -311,9 +274,8 @@ export const ENTRIES: Entry[] = [
   {
     n: 14,
     anchor: '14-floating-button-tap',
-    title: 'Floating button: tap',
+    title: 'Floating Button: Tap',
     when: 'Tap',
-    figma: [['Button', '3298:5553']],
     summary: 'The page scrolls to Your Membership Benefits, its title landing just under the app bar, and focus moves to that title. The button leaves for the rest of the visit.',
     clip: 'fab-tap',
     rows: [
@@ -324,12 +286,10 @@ export const ENTRIES: Entry[] = [
   {
     n: 15,
     anchor: '15-floating-button-the-arrow-loop',
-    title: 'Floating button: the arrow loop',
+    title: 'Floating Button: The Arrow Loop',
     when: 'While open',
-    figma: [['Button', '3298:5553']],
     summary: 'A calm loop: the arrow moves down a little and back, its head turning once around the shaft in 3D, then rests before the next loop.',
     clip: 'arrow',
-    clipNote: 'The button',
     rows: [
       ['Starts after the open', ms(F.arrow.startMs), 'FLOATING_BUTTON.arrow.startMs'],
       ['Down, up', `${px(F.arrow.distance)}; ${transition(F.arrow.down)} each way`, 'FLOATING_BUTTON.arrow.distance, down, up'],
@@ -342,9 +302,8 @@ export const ENTRIES: Entry[] = [
   {
     n: 16,
     anchor: '16-compare-pinned-rows',
-    title: 'Compare: pinned rows',
+    title: 'Compare: Pinned Rows',
     when: 'Scroll',
-    figma: [['Landing', '3003:34009']],
     summary:
       'As the table scrolls under the app bar, its title pins 28 px under the bar, then the header row with the member’s tier, then the current category. No animation: CSS position: sticky in a div table.',
     clip: 'compare',

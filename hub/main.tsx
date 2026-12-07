@@ -70,16 +70,6 @@ function EntryView({ e }: { e: Entry }) {
         </p>
         <h3>{e.title}</h3>
         <p className="summary">{e.summary}</p>
-        <p className="meta">
-          {e.figma.map(([label, node]) => (
-            <a key={node + label} href={FIGMA(node)} target="_blank" rel="noreferrer">
-              Figma · {label} <span className="mono">{node}</span>
-            </a>
-          ))}
-          <a href={`${REPO}/blob/main/docs/interactions.md#${e.anchor}`} target="_blank" rel="noreferrer">
-            Full entry in the spec
-          </a>
-        </p>
         <table className="values">
           <tbody>
             {e.rows.map(([label, value, key]) => (
@@ -95,7 +85,6 @@ function EntryView({ e }: { e: Entry }) {
         </table>
       </div>
       <div className="entryClips">
-        {e.clipNote ? <p className="clipNote">{e.clipNote}</p> : null}
         <div className="pair">
           <Clip name={e.clip} speed={1} />
           <Clip name={e.clip} speed={4} />
@@ -181,7 +170,7 @@ function Hub() {
     <>
       <header className="hero">
         <p className="eyebrow">Hand-off v1.0 · light theme · Platinum, renewal state</p>
-        <h1>MMTBLACK mobile landing</h1>
+        <h1>Black Mobile Landing</h1>
         <p className="lede">
           Every interaction on the page at real speed and four times slower, with its exact values. The values on this page are read from <code>src/spec/motion.ts</code> when it’s built, so they always match the code. Open the clips on a phone and the live link side by side for the real feel.
         </p>
@@ -206,7 +195,7 @@ function Hub() {
       </nav>
 
       <section className="block">
-        <h2>The intro</h2>
+        <h2>The Intro</h2>
         <p className="lede">
           One timeline, in seconds from the moment the skeleton appears. While the page loads, the skeleton repeats; once loaded, everything after it plays (a longer load moves it all later). The lighter bars are the later items of a staggered clip: four brand items 90 ms apart, five sections 200 ms apart, the two numbers 60 ms apart.
         </p>
@@ -222,7 +211,7 @@ function Hub() {
       </section>
 
       <section className="block">
-        <h2>Every value</h2>
+        <h2>Every Value</h2>
         <p className="lede">
           All of <code>src/spec/motion.ts</code>. Times ending in <code>Ms</code> are milliseconds; inside a transition and the intro they are seconds. Distances are px at the 360 design width. Curves are cubic-bézier control points.
         </p>
