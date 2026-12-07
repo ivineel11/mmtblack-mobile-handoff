@@ -1,3 +1,4 @@
+import { BACKDROP } from '../spec/motion';
 // Liquid sheen, mobile: light ripples across the surface like poured cream catching a lamp.
 // The same field as the backdrop studio's Liquid sheen (backdrop-studio/src/backdrop/sheen.ts,
 // itself the October landing's src/sheen.js): a low-resolution warped field (64 × 92 over the
@@ -27,21 +28,8 @@ export type SheenParams = {
   high: string;
 };
 
-/** Vineel's tuned values (2026-11-27), from the studio's Gold defaults */
-export const SHEEN_DEFAULTS: SheenParams = {
-  speed: 0.75,
-  scaleX: 2.8,
-  scaleY: 4.2,
-  warp: 1.8,
-  highlight: 0.7,
-  shadow: 0.55,
-  shadowStrength: 0.85,
-  blur: 9,
-  fade: 0.55,
-  base: '#FBF5E9',
-  low: '#f7e8ca',
-  high: '#FFFDF7',
-};
+/** Vineel's tuned values (2026-11-27): BACKDROP.sheen in src/spec/motion.ts */
+export const SHEEN_DEFAULTS: SheenParams = BACKDROP.sheen;
 
 export const SHEEN_W = 64;
 export const SHEEN_H = 92;

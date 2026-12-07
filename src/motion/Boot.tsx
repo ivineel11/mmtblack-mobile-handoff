@@ -1,17 +1,17 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { DialStore, TimelineStore, useDialTimeline } from 'dialkit';
-import { computeStaticTimeline, type TimelineClipStatic } from 'dialkit/timeline';
-import { ENTRY_GROUPS, INTRO, INTRO_ID, LOOP_CLIP, PARSED, SKELETON_OUT_CLIP, clipSettledAt, clipValue, sample } from './intro';
+import { ENTRY_GROUPS, LOOP_CLIP, clipValue, sample } from './intro';
 import { holdStep, LOGO_STILL } from './loader';
-import { linker, linkingDrag, selection } from './linkedLayers';
 import { skeletonOn } from './skeleton';
+import { transport } from './timeline';
 import { useTuning, useTuningActions } from './tuning';
 import { scrollerRef, useFit } from '../layout';
 
 /**
- * The intro plays on a DialKit timeline (see intro.ts). Boot starts it once the first
- * screen's fonts and images are ready and turns the playhead into the page's state.
+ * Plays the intro (INTRO in src/spec/motion.ts). Boot starts it once the first screen's fonts and images are ready (or,
+ * on a real load, straight away, with the skeleton looping until they are) and turns the playhead into the page's
+ * state. The playhead is the transport's (timeline.ts): a plain clock on the live site, DialKit's dock in the inspect
+ * build.
  */
 export type Phase = 'loading' | 'entering';
 
@@ -51,82 +51,18 @@ function preload() {
   return Promise.all([document.fonts.ready, ...imgs]);
 }
 
-const round2 = (n: number) => Math.round(n * 100) / 100;
-/** The groups that enter as the skeleton fades out (Skeleton · Page enters); the floating button comes in after them */
-const PAGE_GROUPS = ['Brand', 'Sections', 'Numbers', 'Floating button'];
-
-/**
- * A group of clips that follows an anchor (the skeleton's fade out). Where the
- * group starts relative to anchor + gap is kept as the timeline has it, so tuned timings
- * survive a reload; it changes only when the clips themselves are moved. The gap dial moves
- * the group by as much as the dial moves; switching the mode snaps it to the new anchor + gap.
- */
-type Pin = { mode: string; anchor: number; gap: number; offset: number };
-function followPin(pin: { current: Pin | null }, mode: string, anchor: number, gap: number, first: number) {
-  const prev = pin.current;
-  let offset: number;
-  if (!prev) offset = first - anchor - gap; // page load (or leaving Manual): keep the timeline as it is
-  else if (prev.mode !== mode) offset = 0; // the mode changed: snap to the new anchor
-  else if (Math.abs(prev.anchor - anchor) < 1e-6 && prev.gap === gap) offset = first - anchor - gap; // the clips were moved by hand
-  else offset = prev.offset; // the anchor or the gap moved: follow it
-  pin.current = { mode, anchor, gap, offset };
-  return round2(anchor + gap + offset);
-}
-/** Moves a group of clips so the earliest starts at `target`, keeping their spacing */
-function shiftTo(clips: TimelineClipStatic[], target: number) {
-  const delta = target - Math.min(...clips.map((c) => c.at));
-  if (Math.abs(delta) < 0.006) return;
-  DialStore.updateValues(INTRO_ID, Object.fromEntries(clips.map((c) => [`${c.key}.at`, round2(c.at + delta)])));
-}
-
 export function BootProvider({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion() ?? false;
   const tuning = useTuning();
   const [enteredAt, setEnteredAt] = useState(0);
 
-  // Registers the timeline with the dock; the playhead drives everything below
-  // TODO(production): DialKit's clip.current values are the scrubbable authoring preview.
-  // Replace them with equivalent real Motion animations using the tuned timeline
-  // timings and transitions, then remove useDialTimeline and <DialTimeline />.
-  useDialTimeline('Intro', INTRO, { id: INTRO_ID, persist: true, autoplay: false });
-  const flat = useSyncExternalStore(
-    useCallback((cb: () => void) => DialStore.subscribe(INTRO_ID, cb), []),
-    useCallback(() => DialStore.getValues(INTRO_ID), []),
-  );
-  const timeline = useMemo(() => computeStaticTimeline(PARSED, flat), [flat]);
+  const tp = transport();
+  const clips = useSyncExternalStore(tp.subscribeClips, tp.clips);
+  const timeline = useMemo(() => ({ clips }), [clips]);
   const entryAt = useMemo(
     () => Math.min(...timeline.clips.filter((c) => c.group && ENTRY_GROUPS.includes(c.group)).map((c) => c.at)),
     [timeline],
   );
-
-  // Layers that move together: dragging a Shift-selected clip in the dock moves the whole
-  // selection (Option-drag moves one alone), and the groups pinned to a moving clip come along
-  // whole. Runs in the store's own notify, so the dock never draws the dragged clip on its own
-  // (linkedLayers.ts).
-  const pinsOn = useRef<[string, string][]>([]);
-  const anchorClip = SKELETON_OUT_CLIP;
-  const follow = tuning.skeleton.entry;
-  const wait = tuning.skeleton.wait;
-  pinsOn.current = follow !== 'manual' ? PAGE_GROUPS.map((g) => [anchorClip, g] as [string, string]) : [];
-  useEffect(() => {
-    const read = () => computeStaticTimeline(PARSED, DialStore.getValues(INTRO_ID));
-    const write = (updates: Record<string, number>) => DialStore.updateValues(INTRO_ID, updates);
-    return DialStore.subscribe(INTRO_ID, linker(read, write, linkingDrag, selection, () => pinsOn.current));
-  }, []);
-
-  // Page enters with the skeleton's fade out: unless set to Manual, the Brand, Sections, Numbers and floating button
-  // clips follow the Skeleton · Fade out clip (its start, or its end with Once it has gone, + Then wait), so moving
-  // the skeleton moves the whole entry with it. Their spacing is kept, and so is the timeline's own offset from the
-  // fade (the page starts coming in a moment after the skeleton starts going): see followPin above.
-  const pagePin = useRef<Pin | null>(null);
-  useEffect(() => {
-    if (follow === 'manual') return void (pagePin.current = null);
-    const f = timeline.clips.find((c) => c.key === anchorClip);
-    const page = timeline.clips.filter((c) => c.group && PAGE_GROUPS.includes(c.group));
-    if (!f || !page.length) return;
-    const anchor = follow === 'gone' ? clipSettledAt(f) : f.at;
-    shiftTo(page, followPin(pagePin, follow, anchor, wait / 1000, Math.min(...page.map((c) => c.at))));
-  }, [timeline, follow, wait]);
 
   const live = useRef({ timeline, entryAt, tuning, reduced });
   live.current = { timeline, entryAt, tuning, reduced };
@@ -135,11 +71,11 @@ export function BootProvider({ children }: { children: ReactNode }) {
   // The page at the playhead
   const render = useCallback(() => {
     const { timeline: tl, entryAt: entry, tuning: tn } = live.current;
-    const { time, duration } = TimelineStore.getTransport(INTRO_ID);
+    const { time, duration } = tp.getTransport();
     // At the end, show the settled state: springs and later staggered items finish too
     const ended = duration > 0 && time >= duration - 1e-4;
     const t = ended ? 1e6 : time;
-    sample(tl.clips, t, tn.stagger);
+    sample(tl.clips, t, tn.stagger, tp.stateAt);
     // Before the page enters, the skeleton is the screen (playing, or scrubbed back in the dock); a quick load and
     // Replay entry switch it off as they jump to the entry
     if (t < entry - 0.1) skeletonOn.set(1);
@@ -154,7 +90,7 @@ export function BootProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  useEffect(() => TimelineStore.subscribe(INTRO_ID, render), [render]);
+  useEffect(() => tp.subscribe(render), [tp, render]);
   // A new phone width (or Grow with width) re-renders the page at the playhead
   const fit = useFit();
   useLayoutEffect(render, [render, timeline, tuning.stagger, fit]);
@@ -169,16 +105,16 @@ export function BootProvider({ children }: { children: ReactNode }) {
   const playFrom = useCallback((from: number) => {
     cancelAnimationFrame(slowRaf.current);
     const k = live.current.tuning.slow;
-    TimelineStore.seek(INTRO_ID, from);
-    if (k <= 1) return TimelineStore.play(INTRO_ID);
+    tp.seek(from);
+    if (k <= 1) return tp.play();
     let t = from;
     let last = performance.now();
     const step = (now: number) => {
-      const tr = TimelineStore.getTransport(INTRO_ID);
+      const tr = tp.getTransport();
       if (tr.playing) return; // the dock took over
       t = Math.min(tr.duration, t + (now - last) / 1000 / k);
       last = now;
-      TimelineStore.seek(INTRO_ID, t);
+      tp.seek(t);
       if (t < tr.duration) slowRaf.current = requestAnimationFrame(step);
     };
     slowRaf.current = requestAnimationFrame(step);
@@ -201,7 +137,7 @@ export function BootProvider({ children }: { children: ReactNode }) {
     // The skeleton's pass (Skeleton · Loop)
     const turnClip = LOOP_CLIP;
     const turn = tl.clips.find((c) => c.key === turnClip);
-    TimelineStore.pause(INTRO_ID);
+    tp.pause();
     // Loaded before the skeleton was due: the page enters straight away, no skeleton
     const enter = () => {
       skeletonOn.set(0);
@@ -219,15 +155,15 @@ export function BootProvider({ children }: { children: ReactNode }) {
     const turnStart = turn.at;
     const turnEnd = turn.at + turn.duration;
     const turnValue = clipValue(turnClip, 'loop');
-    const { duration } = TimelineStore.getTransport(INTRO_ID);
-    TimelineStore.seek(INTRO_ID, 0);
+    const { duration } = tp.getTransport();
+    tp.seek(0);
     let t = 0;
     let last = 0;
     let held = false; // more passes of the skeleton at the end of the Loop clip
     let released = false;
     let phase = 0;
     const step = (now: number) => {
-      if (TimelineStore.getTransport(INTRO_ID).playing) return; // the dock took over
+      if (tp.getTransport().playing) return; // the dock took over
       // Real load: done before the loader was due, so it never shows
       if (loaded && !last && loadedAt <= now) {
         enter();
@@ -247,7 +183,7 @@ export function BootProvider({ children }: { children: ReactNode }) {
         if (hold.release) {
           held = false;
           released = true;
-          TimelineStore.seek(INTRO_ID, t);
+          tp.seek(t);
         } else {
           // Past 1: the second pass and on (each starts by fading it all out)
           turnValue.set(1 + phase);
@@ -260,7 +196,7 @@ export function BootProvider({ children }: { children: ReactNode }) {
           held = true;
           phase = 0;
         }
-        TimelineStore.seek(INTRO_ID, t);
+        tp.seek(t);
       }
       if (t < duration) slowRaf.current = requestAnimationFrame(step);
     };
@@ -281,7 +217,7 @@ export function BootProvider({ children }: { children: ReactNode }) {
     loaded.then(() => {
       if (cancelled) return;
       // Reduced motion: no intro, the settled page straight away
-      if (reduced) TimelineStore.seek(INTRO_ID, TimelineStore.getTransport(INTRO_ID).duration);
+      if (reduced) tp.seek(tp.getTransport().duration);
       else if (live.current.tuning.loading.mode === 'real') playReal();
       else playFrom(0);
     });
@@ -312,18 +248,18 @@ export function BootProvider({ children }: { children: ReactNode }) {
   // Dev-only handle for automated checks (seek and pause the intro from a test browser)
   useEffect(() => {
     if (!import.meta.env.DEV) return;
-    (window as unknown as Record<string, unknown>).__intro = {
-      seek: (t: number) => TimelineStore.seek(INTRO_ID, t),
-      pause: () => TimelineStore.pause(INTRO_ID),
-      play: () => TimelineStore.play(INTRO_ID),
-      transport: () => TimelineStore.getTransport(INTRO_ID),
+    const w = window as unknown as Record<string, Record<string, unknown> | undefined>;
+    w.__intro = {
+      ...w.__intro,
+      seek: (t: number) => tp.seek(t),
+      pause: () => tp.pause(),
+      play: () => tp.play(),
+      transport: () => tp.getTransport(),
       read: (clip: string, prop: string, i?: number) => clipValue(clip, prop, i).get(),
-      values: () => DialStore.getValues(INTRO_ID),
-      panel: (id: string) => DialStore.getValues(id),
     };
-  }, []);
+  }, [tp]);
 
-  // DialKit's Playback buttons
+  // The inspect build's Playback buttons
   const actions = useTuningActions();
   useEffect(() => {
     actions.current = (path) => {

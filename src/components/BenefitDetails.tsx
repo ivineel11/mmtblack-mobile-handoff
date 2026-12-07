@@ -1,6 +1,6 @@
 import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { animate, cubicBezier, spring, useMotionValue, type AnimationPlaybackControls } from 'motion/react';
-import type { TransitionConfig } from 'dialkit';
+import type { Transition as TransitionConfig } from '../spec/motion';
 import { benefits, type Benefit, type BenefitDetails as Details } from '../data/landing';
 import { benefitDetails, useBenefitDetails, type OpenBenefit } from './benefitDetailsStore';
 import { RowFace, rowClasses } from './Benefits';

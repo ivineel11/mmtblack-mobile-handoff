@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { blurToPixels, kernel, sheenField, SHEEN_DEFAULTS, SHEEN_H, SHEEN_W } from './sheen';
-import tuning from '../motion/tuning.tsx?raw';
+import { BACKDROP } from '../spec/motion';
+import dials from '../dev/dials.tsx?raw';
 import html from '../../index.html?raw';
 
 describe('Liquid sheen', () => {
@@ -24,23 +25,27 @@ describe('Liquid sheen', () => {
     expect(out[3]).toBe(255);
   });
 
-  it("starts every dial at Vineel's tuned default", () => {
-    const block = tuning.slice(tuning.indexOf("'Liquid sheen': {"), tuning.indexOf("persist('backdrop')"));
-    const dial = (name: string) => Number(new RegExp(`'?${name}'?: \\[([\\d.]+),`).exec(block)?.[1]);
-    expect(dial('Speed')).toBe(SHEEN_DEFAULTS.speed);
-    expect(dial('Pattern width')).toBe(SHEEN_DEFAULTS.scaleX);
-    expect(dial('Pattern height')).toBe(SHEEN_DEFAULTS.scaleY);
-    expect(dial('Warp')).toBe(SHEEN_DEFAULTS.warp);
-    expect(dial('Highlight threshold')).toBe(SHEEN_DEFAULTS.highlight);
-    expect(dial('Shadow threshold')).toBe(SHEEN_DEFAULTS.shadow);
-    expect(dial('Shadow strength')).toBe(SHEEN_DEFAULTS.shadowStrength);
-    expect(dial('Softness')).toBe(SHEEN_DEFAULTS.blur);
-    expect(dial('Fade out at %') / 100).toBe(SHEEN_DEFAULTS.fade);
-    for (const hex of [SHEEN_DEFAULTS.base, SHEEN_DEFAULTS.low, SHEEN_DEFAULTS.high]) expect(block).toContain(`default: '${hex}'`);
+  it("starts at Vineel's tuned values (2026-11-27)", () => {
+    expect(SHEEN_DEFAULTS).toBe(BACKDROP.sheen);
+    expect(BACKDROP.sheen).toEqual({
+      speed: 0.75,
+      scaleX: 2.8,
+      scaleY: 4.2,
+      warp: 1.8,
+      highlight: 0.7,
+      shadow: 0.55,
+      shadowStrength: 0.85,
+      blur: 9,
+      fade: 0.55,
+      base: '#FBF5E9',
+      low: '#f7e8ca',
+      high: '#FFFDF7',
+    });
   });
 
   it('is the backdrop', () => {
-    expect(tuning).toContain("'Liquid sheen': {");
+    expect(BACKDROP.sheenMoving).toBe(true);
+    expect(dials).toContain("'Liquid sheen': {");
   });
 
   it('gives Safari the sheen’s ground as the top edge', () => {

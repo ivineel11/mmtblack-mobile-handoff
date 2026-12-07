@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, motion, spring, useMotionValue, useMotionValueEvent, useTransform, type AnimationPlaybackControls } from 'motion/react';
-import type { TransitionConfig } from 'dialkit';
+import type { Transition as TransitionConfig } from '../spec/motion';
 import { floatingButton } from '../data/landing';
 import { useBenefitDetails } from './benefitDetailsStore';
 import { BUTTON_IN_CLIP, BUTTON_OPEN_CLIP, clipValue } from '../motion/intro';

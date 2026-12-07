@@ -14,5 +14,4 @@ export const timeScale = {
 /** ms → seconds, scaled by the slow-motion factor */
 export const s = (ms: number) => (ms / 1000) * scale;
 
-// The intro's timing lives on the DialKit timeline (intro.ts); everything else is in
-// tuning.tsx (DialKit panel).
+// Every motion value is in src/spec/motion.ts (the page reads it through useTuning(), tuning.tsx).

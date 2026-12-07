@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { computeStaticTimeline } from 'dialkit/timeline';
-import { BRAND_CLIP, BRAND_LINES, BUTTON_IN_CLIP, BUTTON_OPEN_CLIP, FAMILY_SIZE, INTRO, INTRO_ID, INTRO_SKELETON, LOOP_CLIP, NUMBERS, NUMBERS_CLIP, PARSED, SECTIONS, SECTIONS_CLIP, SKELETON_OUT_CLIP, clipSettledAt, clipValue, sample } from './intro';
-import tuning from './tuning.tsx?raw';
+import { BRAND_CLIP, BRAND_LINES, BUTTON_IN_CLIP, BUTTON_OPEN_CLIP, FAMILY_SIZE, INTRO, LOOP_CLIP, NUMBERS, NUMBERS_CLIP, SECTIONS, SECTIONS_CLIP, SKELETON_OUT_CLIP, clipValue, sample } from './intro';
+import { CLIPS as clips, settledAt as clipSettledAt } from './timeline';
+import { INTRO as SPEC_INTRO, STAGGER } from '../spec/motion';
+import { INTRO_ID } from '../dev/introTimeline';
+import dials from '../dev/dials.tsx?raw';
 
-const clips = computeStaticTimeline(PARSED, {}).clips;
 const clip = (key: string) => {
   const c = clips.find((x) => x.key === key);
   if (!c) throw new Error(`No clip ${key}`);
@@ -13,8 +14,8 @@ const clip = (key: string) => {
 
 // The skeleton (Vineel, 2026-12-06), the loader: one pass of it, then it fades out as the page comes in; nothing flies in.
 describe('skeleton', () => {
-  it('is the intro, and has no gem loader or flight in it', () => {
-    expect(INTRO).toBe(INTRO_SKELETON);
+  it('is the spec\'s intro, and has no gem loader or flight in it', () => {
+    expect(INTRO).toBe(SPEC_INTRO);
     expect(clips.map((c) => c.group ?? c.key)).not.toContain('Loader');
     expect(clips.map((c) => c.key)).not.toContain('Gem flight');
   });
@@ -65,8 +66,8 @@ describe('timing', () => {
 
   it("keeps the saved-settings ids, so Vineel's saved dials still load", () => {
     expect(INTRO_ID).toBe('mmtblack-mobile:intro:v1');
-    expect(tuning).toContain('id: `mmtblack-mobile:${id}:v1`');
-    const panels = [...tuning.matchAll(/persist\('([\w-]+)'\)/g)].map((m) => m[1]);
+    expect(dials).toContain('id: `mmtblack-mobile:${id}:v1`');
+    const panels = [...dials.matchAll(/persist\('([\w-]+)'\)/g)].map((m) => m[1]);
     expect([...new Set(panels)]).toEqual(['preview', 'skeleton', 'stagger', 'numbers', 'app-bar', 'press', 'more-benefits', 'benefit-details', 'backdrop', 'floating-button']);
   });
 });
@@ -74,6 +75,7 @@ describe('timing', () => {
 describe('cascade', () => {
   // Vineel's tuned Stagger panel (2026-11-27)
   const step = { brand: 90, sections: 200, numbers: 60 };
+  it('is the spec\'s stagger', () => expect(STAGGER).toEqual(step));
   const at = (key: string, i: number, t: number) => {
     sample(clips, t, step);
     return clipValue(key, 'opacity', i).get();

@@ -4,7 +4,7 @@
  * benefit tiles; on the phone the surface grows straight up and down, no arc,
  * its sides coming in from the row's 328 to the carousel card's 294 (2026-12-04, Figma 3282:33359).
  *
- * One number drives everything: progress, 0 = the row, 1 = the card. A spring from the DialKit panel moves it, so a
+ * One number drives everything: progress, 0 = the row, 1 = the card. A spring (BENEFIT_DETAILS in src/spec/motion.ts) moves it, so a
  * close mid-way turns it round from where it is, with its speed. Per frame the surface takes the in-between box and
  * corner radii; the row's content and the card's content ride inside it, pinned to its top, and cross-fade.
  *

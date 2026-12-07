@@ -32,7 +32,7 @@ npm install
 npm run proto        # http://localhost:5182
 ```
 
-On a computer the page shows inside a preview phone, with the tuning panel (top right) and the intro timeline (bottom). Both start minimized. They hold every motion value and are only for inspecting and tuning. A production build made with `VITE_DIALS=0` leaves them out. To open the page on a phone on the same Wi-Fi, run `npm run proto -- --host` and open the Network address it prints.
+On a computer the page shows inside a preview phone, with the tuning panel (top right) and the intro timeline (bottom). Both start minimized. They start from `src/spec/motion.ts` and are only for inspecting and tuning. A production build made with `VITE_DIALS=0` leaves them, and DialKit, out. To open the page on a phone on the same Wi-Fi, run `npm run proto -- --host` and open the Network address it prints.
 
 | URL | What it does |
 | --- | --- |
@@ -54,11 +54,12 @@ On a Mac, run `npx playwright install chromium` once first. The Playwright tests
 
 ## Stack
 
-Vite 8, React 19, TypeScript (strict), Motion 14.9, DialKit 2.0.2 (the tuning panel and timeline), CSS Modules.
+Vite 8, React 19, TypeScript (strict), Motion 14.9, CSS Modules. DialKit 2.0.2 (the tuning panel and timeline) is only in the inspect build.
 
+- **Every motion value:** `src/spec/motion.ts`. This one plain file holds the intro timeline, the loading rules and every interaction's timing, curve and distance, with a comment on each.
 - **Copy and numbers:** `src/data/landing.ts`
 - **Colour tokens:** `src/styles/global.css`
-- **Intro timeline:** `src/motion/intro.ts`
-- **Every other motion value:** `src/motion/tuning.tsx`
+- **Playing the intro:** `src/motion/timeline.ts` (the clock and the curves), `src/motion/Boot.tsx` (loading, the skeleton's passes, the hand-over to the page)
+- **Prototype-only tooling:** `src/dev/` (the DialKit panel, the timeline dock and their helpers). The live build (`VITE_DIALS=0`) never loads it.
 
 Lato 2.0 is self-hosted under the SIL Open Font License, with metric overrides in `global.css`.

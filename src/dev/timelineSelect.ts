@@ -1,5 +1,5 @@
-import { PARSED } from '../motion/intro';
-import { clearPicks, onSelection, selection, togglePick } from '../motion/linkedLayers';
+import { PARSED } from './introConfig';
+import { clearPicks, onSelection, selection, togglePick } from './linkedLayers';
 
 /**
  * Shift-click selection in the DialKit timeline dock, like After Effects (Vineel, 2026-11-18).

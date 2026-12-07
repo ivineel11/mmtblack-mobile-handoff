@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { easing, frameAt, loopLength, SHAFT_TOP, STEM, STROKE, TIP, type ArrowMotion } from './arrow';
-import tuning from './tuning.tsx?raw';
+import { FLOATING_BUTTON } from '../spec/motion';
 import svg from '../../reference/floating-button-arrow.svg?raw';
 
 // The floating button's arrow (Figma 3259:20365) and Vineel's Arrow Down motion (icon-motion, tuned 2026-12-02)
@@ -54,20 +54,22 @@ describe('the arrow', () => {
     expect(half.left.end.x).toBeGreaterThan(TIP.x);
   });
 
-  it("defaults the Floating button · Arrow dials to Vineel's tuned values", () => {
-    const arrow = tuning.slice(tuning.indexOf("const fab = useDialKit("), tuning.indexOf('{ ...persist(\'floating-button\')'));
-    expect(arrow).toContain("'Starts after open ms': [50, 0, 6000, 50]");
-    expect(arrow).toContain("'Distance px': [1.5, 0, 8, 0.25]");
-    expect(arrow).toContain("Back: { type: 'spring' as const, visualDuration: 0.35, bounce: 0.2 }");
-    expect(arrow).toContain('Down: ease(0.7, [0.77, 0, 0.175, 1])');
-    expect(arrow).toContain('Up: ease(0.7, [0.77, 0, 0.175, 1])');
-    expect(arrow).toContain("'Hold ms': [0, 0, 1000, 10]");
-    expect(arrow).toContain("'Rest ms': [800, 0, 3000, 10]");
-    expect(arrow).toContain("default: 'shaft'");
-    expect(arrow).toContain('Spin: ease(1.2, [0.645, 0.045, 0.355, 1])');
-    expect(arrow).toContain("Turns: [1, 0.5, 4, 0.5]");
-    expect(arrow).toContain("'Back fade': [0.4, 0, 0.8, 0.05]");
-    expect(arrow).toContain("'Perspective px': [50, 12, 240, 1]");
-    expect(arrow).toContain("'Camera tilt °': [0, 0, 60, 1]");
+  it("defaults the floating button's arrow to Vineel's tuned values", () => {
+    const ease = (duration: number, curve: number[]) => ({ type: 'easing', duration, ease: curve });
+    expect(FLOATING_BUTTON.back).toEqual({ type: 'spring', visualDuration: 0.35, bounce: 0.2 });
+    expect(FLOATING_BUTTON.arrow).toMatchObject({
+      startMs: 50,
+      distance: 1.5,
+      down: ease(0.7, [0.77, 0, 0.175, 1]),
+      up: ease(0.7, [0.77, 0, 0.175, 1]),
+      holdMs: 0,
+      restMs: 800,
+      style: 'shaft',
+      spin: ease(1.2, [0.645, 0.045, 0.355, 1]),
+      turns: 1,
+      backFade: 0.4,
+      perspective: 50,
+      tilt: 0,
+    });
   });
 });

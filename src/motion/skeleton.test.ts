@@ -1,21 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { GAP, MIN_HOLD, boneOpacity, effectiveStagger, passAt, type BoneTiming } from './skeleton';
-import { INTRO_SKELETON } from './intro';
-import tuning from './tuning.tsx?raw';
+import { INTRO, SKELETON } from '../spec/motion';
 
-// The Skeleton panel's defaults (tuning.tsx) and the Loop clip's length (intro.ts): Vineel's tuning pasted 2026-12-06
+// The skeleton's values and the Loop clip's length (src/spec/motion.ts): Vineel's tuning pasted 2026-12-06
 const T: BoneTiming = { stagger: 0.05, fadeIn: 0.6, ease: [0.23, 1, 0.32, 1], between: 0.3, loop: true };
-const P = INTRO_SKELETON.Skeleton.Loop.duration;
+const P = INTRO.Skeleton.Loop.duration;
 const N = 24; // the most bones on a first screen (23 at 360 × 800)
 
 describe('the skeleton panel', () => {
   it("starts on Vineel's tuning", () => {
-    expect(tuning).toMatch(/'Stagger ms': \[50,/);
-    expect(tuning).toMatch(/'Fade in ms': \[600,/);
-    expect(tuning).toMatch(/'Fade out between ms': \[300,/);
-    expect(tuning).toMatch(/'Loop while loading': true/);
-    expect(tuning).toMatch(/'Card panel %': \[60,/);
-    expect(tuning).toMatch(/default: 'gone'/);
+    expect(SKELETON).toMatchObject({ ...T, panel: 60, entry: 'gone' });
   });
 
   it('has a Loop clip long enough for the whole stagger: 50 ms over 24 bones in 2.5 s', () => {

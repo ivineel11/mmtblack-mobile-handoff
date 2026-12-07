@@ -15,7 +15,7 @@ const dataUri = (rel) => {
   return `data:${MIME[extname(file)] || 'application/octet-stream'};base64,${readFileSync(file).toString('base64')}`;
 };
 const inlineRefs = (text) =>
-  text.replace(/\/(assets\/icons\/[\w@.-]+|assets\/logo\/[\w@.-]+|assets\/benefits\/[\w@.-]+|assets\/backdrop\/[\w@.-]+|assets\/tier-[\w@.-]+|fonts\/[\w.-]+|gem\/[\w@.-]+)/g, (m, rel) => dataUri(rel) ?? m);
+  text.replace(/\/(assets\/icons\/[\w@.-]+|assets\/logo\/[\w@.-]+|assets\/benefits\/[\w@.-]+|assets\/tier-[\w@.-]+|fonts\/[\w.-]+)/g, (m, rel) => dataUri(rel) ?? m);
 
 let html = readFileSync(join(dist, 'index.html'), 'utf8');
 html = html.replace(/<link rel="preload"[^>]*>\s*/g, '');
@@ -34,7 +34,6 @@ console.log('preview.html', (html.length / 1024).toFixed(0), 'KB');
 const title = '<title>MMTBLACK Mobile Landing</title>';
 const styles = [...html.matchAll(/<style>[\s\S]*?<\/style>/g)].map((m) => m[0]).join('\n');
 const script = html.match(/<script type="module">[\s\S]*<\/script>/)[0];
-// The page sets its own theme (src/theme.ts) before it renders; the frame's background follows it
-const page = `${title}\n<style>html,body{background:#f7f6f3;color-scheme:light}html[data-theme=dark],html[data-theme=dark] body{background:#0e0d0b;color-scheme:dark}</style>\n${styles}\n<div id="root"></div>\n${script}\n`;
+const page = `${title}\n<style>html,body{background:#f7f6f3;color-scheme:light}</style>\n${styles}\n<div id="root"></div>\n${script}\n`;
 writeFileSync(join(dist, 'artifact.html'), page);
 console.log('artifact.html', (page.length / 1024).toFixed(0), 'KB');
