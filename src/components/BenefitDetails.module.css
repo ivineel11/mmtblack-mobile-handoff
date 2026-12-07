@@ -1,0 +1,150 @@
+/* Benefit details carousel · Figma 3282:33359 "Benefit Details Interaction" (2026-12-04): the cards 294 × 572 in focus
+   (472 beside it), 16 apart, the row at 114 in 360 × 800; each card's copy and picture from section 3064:5900. Type in
+   rem, unitless line heights. Every card is laid out once; as the row moves only transforms and the picture's clip change
+   (BenefitDetails.tsx). */
+
+/* Over the whole phone screen, status and app bar included, as in Figma. Absolute, not fixed (App.module.css: iOS 26
+   tints its status bar with a fixed element at the top edge). Zoomed like the page, so its px are Figma px. */
+.layer { position: absolute; inset: 0; z-index: 20; zoom: var(--k, 1); }
+
+/* Figma's scrim (3282:30412): white 50% in light mode with a background blur of 4 (Benefit details · Scrim blur px), as
+   two layers: the colour follows the card frame by frame (opacity only); the blur under it, redrawn on every frame
+   anything moves above it, comes up once the card has landed and goes as it leaves (Scrim blur · After it lands, the
+   default), or follows the colour (Throughout), or not at all (Off). Hidden, it isn't drawn. The backdrop pauses under
+   it until the carousel has closed (App.tsx). */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  will-change: opacity;
+  -webkit-tap-highlight-color: transparent;
+}
+.blur {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--scrim-blur, 4px));
+  backdrop-filter: blur(var(--scrim-blur, 4px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity calc(var(--blur-ms, 200ms) * 0.6) ease-out, visibility 0s calc(var(--blur-ms, 200ms) * 0.6);
+}
+.blurOn { opacity: 1; visibility: visible; transition: opacity var(--blur-ms, 200ms) ease-out, visibility 0s; }
+.blurAlways { visibility: visible; transition: none; }
+
+/* 100 of the layer's px: measures the page's zoom and the preview's fit (BenefitDetails.tsx) */
+.probe { position: absolute; top: 0; left: 0; width: 100px; height: 100px; visibility: hidden; pointer-events: none; }
+/* The screen between the status bar and the home indicator: a short screen keeps the row clear of them */
+.bars { position: absolute; top: var(--status, 0px); bottom: var(--nav, 0px); left: 0; width: 1px; visibility: hidden; pointer-events: none; }
+
+/* The row of cards: as wide as the screen and as tall as a card in focus, moved down to its place (and scaled down on a
+   screen too short for it). Taps between the cards reach the scrim. */
+.stage { position: absolute; top: 0; left: 0; width: 100%; height: 572px; transform-origin: 50% 0; pointer-events: none; }
+/* The track: every card on it, slid by the row's scroll (transform only) */
+.track { position: absolute; inset: 0; will-change: transform; }
+/* A card's place on the track (left and width from carousel.ts); the finger moves the row from here */
+.slot {
+  position: absolute;
+  top: 0;
+  height: 572px;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Pulled down to close (the card in focus), or fading as it is pulled (the others) */
+.lift { position: absolute; inset: 0; transform-origin: 0 0; }
+/* The side cards' slide in and out, and a card fading where it is */
+.enter { position: absolute; inset: 0; }
+
+/* Figma's shadow (0 4 24 8% black, twice) in three bands: the top and bottom bands move in with the card's top and
+   bottom, the middle one (only the straight sides' shadow, the same all the way down) shrinks between them, so a card
+   changes height by transforms alone. The white in two halves that overlap, for the same reason. */
+.band { position: absolute; inset: 0; border-radius: 24px; box-shadow: var(--details-shadow); pointer-events: none; }
+.bandTop { clip-path: inset(-64px -64px 336px -64px); }
+.bandMid { clip-path: inset(236px -64px 236px -64px); }
+.bandBottom { clip-path: inset(336px -64px -64px -64px); }
+.white { position: absolute; left: 0; right: 0; height: 336px; background: var(--surface); }
+.whiteTop { top: 0; border-radius: 24px 24px 0 0; }
+.whiteBottom { bottom: 0; border-radius: 0 0 24px 24px; }
+
+/* A card's face (Figma 3282:30599): a column, the picture's frame taking what the copy leaves */
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+/* Container 12 all round; the frame radius 16. The picture is Figma's Fill: 304 wide, it covers the 270 wide frame by
+   its height in focus and, scaled about the frame's centre, by its width beside it (carousel.ts cardFrame). */
+.media { flex: 1 1 0; min-height: 0; display: flex; padding: 12px; }
+.frame { position: relative; flex: 1; overflow: hidden; border-radius: 16px; background: var(--picture-frame); }
+.picture {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  min-width: 100%;
+  translate: -50% 0;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+/* A picture that sits in the middle of its frame instead (Holiday Gift Cards' stack of cards, Figma 3339:21002: 256 × 285
+   in focus, on the frame's #f3faff), at its own size, scaled about its centre beside the one in focus (carousel.ts) */
+.pictureInset {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  -webkit-user-drag: none;
+}
+
+/* Content: 4 / 16 / 20, 20 between the text and the button; title and text 8 apart, centred, wrapped "pretty" */
+.content { flex: none; display: flex; flex-direction: column; gap: 20px; padding: 4px 16px 20px; }
+.copy { display: flex; flex-direction: column; gap: 8px; text-align: center; text-wrap: pretty; }
+/* Title: Lato Heavy 18 / 26, black */
+.title { font-weight: 800; font-size: 1.125rem; line-height: 1.4445; /* 26 / 18 */ color: var(--ink-strong); }
+/* Subtext: Lato Regular 14 / 20, #4a4a4a */
+.text { font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ color: var(--text-secondary); }
+
+/* Cosmos Button, Secondary · Medium (Figma 3282:30610): 40 tall (its min height), 8 / 16 padding with its 1 px stroke
+   inside, radius 8, label/medium/bold Lato Bold 14 / 20, gold #8c6420 since Figma 3280:24778 (2026-12-07; #0088ff before). Pressed and Focus are the component's own states
+   (Figma 2529:6335-6337, as on the desktop pop-up). */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 15px;
+  border: 1px solid var(--cta);
+  border-radius: 8px;
+  background-color: transparent;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.4286; /* 20 / 14 */
+  color: var(--cta);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--colour-ms, 150ms) ease,
+    border-color var(--colour-ms, 150ms) ease,
+    color var(--colour-ms, 150ms) ease,
+    scale var(--press-ms, 160ms) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover { background-color: var(--cta-hover-fill); border-color: var(--cta-hover-edge); color: var(--cta-hover-ink); }
+}
+.cta:active { background-color: var(--cta-press-fill); border-color: var(--cta-press-edge); color: var(--cta-press-ink); scale: var(--press-scale, 0.97); }
+/* Focus Ring: 2 px, 4 px out from the button */
+.cta:focus-visible { outline: 2px solid var(--cta); outline-offset: 2px; border-radius: 8px; }
+
+/* The grow and the shrink: the surface's box, moved (and scaled only by a press or a short screen) into place each frame */
+.box { position: absolute; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; visibility: hidden; contain: layout; will-change: transform; }
+/* The one white surface, laid out once with some white under the card for a bounce; a window (clip-path) shows the row
+   at the start and the card at the end, its sides coming in from the row's to the card's, its corners rounding to 24 */
+.surface { position: absolute; top: 0; left: 0; background: var(--surface); }
+/* The card's shadow on its outline: it comes up as the card settles */
+.shadow { position: absolute; top: 0; height: 572px; border-radius: 24px; box-shadow: var(--details-shadow); opacity: 0; }
+/* The row's content at the row's size, pinned to the top of the surface as it grows (Benefits.module.css .row) */
+.rowFace { position: absolute; top: 0; left: 0; pointer-events: none; }
+/* The card's content at its own size, pinned to the top, in from the row's left edge: the window uncovers it */
+.morphCard { position: absolute; top: 0; height: 572px; }

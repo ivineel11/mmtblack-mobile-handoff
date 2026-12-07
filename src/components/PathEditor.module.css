@@ -1,0 +1,23 @@
+/* Gem hand-off · Edit path on page (authoring only): the flight path over the page, drawn in an
+   editor blue so it reads as tooling, not design. Only the handles take the pointer. */
+.editor {
+  --edit: #2f6bff;
+  position: absolute; /* over the phone screen, like the loader layer */
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+/* The handles' layer, on the window: above the DialKit panel (z 9999) and the timeline dock (10000) */
+.handles { position: fixed; z-index: 10001; }
+.svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.casing { fill: none; stroke: #fff; opacity: 0.75; stroke-linecap: round; }
+.path { fill: none; stroke: var(--edit); opacity: 0.9; }
+.dot { fill: var(--edit); opacity: 0.55; }
+.anchor { fill: #fff; stroke: var(--edit); }
+.arm { stroke: var(--edit); opacity: 0.7; }
+.hit { fill: transparent; }
+.knob { fill: #fff; stroke: var(--edit); transition: fill 120ms ease; }
+.label { fill: var(--edit); font-weight: 700; letter-spacing: 0.02em; user-select: none; }
+.handle { pointer-events: all; cursor: grab; touch-action: none; }
+.handle:hover .knob, .handle[data-dragging] .knob { fill: var(--edit); }
+.handle[data-dragging] { cursor: grabbing; }

@@ -1,0 +1,96 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`gem spin > keeps every clip where it was tuned 1`] = `
+[
+  {
+    "at": 0,
+    "clip": "Backdrop.Fade in",
+    "duration": 0.8,
+  },
+  {
+    "at": 0,
+    "clip": "Loader.Gem in",
+    "duration": 0.4,
+  },
+  {
+    "at": 0.25,
+    "clip": "Loader.Gem turn",
+    "duration": 1.8,
+  },
+  {
+    "at": 2.15,
+    "clip": "Gem flight",
+    "duration": 0.5,
+  },
+  {
+    "at": 2.6,
+    "clip": "Brand.Name, tier, validity",
+    "duration": 0.4,
+  },
+  {
+    "at": 2.95,
+    "clip": "Sections.Spend → Compare",
+    "duration": 0.5,
+  },
+  {
+    "at": 2.95,
+    "clip": "Numbers.Spends, bookings",
+    "duration": 1,
+  },
+  {
+    "at": 4.3,
+    "clip": "Floating button.Slide in",
+    "duration": 0.5,
+  },
+  {
+    "at": 4.7,
+    "clip": "Floating button.Expand",
+    "duration": 0.4,
+  },
+]
+`;
+
+exports[`timing > keeps every clip where it was tuned 1`] = `
+[
+  {
+    "at": 0,
+    "clip": "Backdrop.Fade in",
+    "duration": 0.8,
+  },
+  {
+    "at": 0,
+    "clip": "Skeleton.Loop",
+    "duration": 2.5,
+  },
+  {
+    "at": 2.51,
+    "clip": "Skeleton.Fade out",
+    "duration": 0.05,
+  },
+  {
+    "at": 2.56,
+    "clip": "Brand.Gem, name, tier, validity",
+    "duration": 0.4,
+  },
+  {
+    "at": 3.01,
+    "clip": "Sections.Spend → Compare",
+    "duration": 0.5,
+  },
+  {
+    "at": 3.01,
+    "clip": "Numbers.Spends, bookings",
+    "duration": 1,
+  },
+  {
+    "at": 4.36,
+    "clip": "Floating button.Slide in",
+    "duration": 0.5,
+  },
+  {
+    "at": 4.76,
+    "clip": "Floating button.Expand",
+    "duration": 0.4,
+  },
+]
+`;

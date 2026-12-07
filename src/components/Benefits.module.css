@@ -1,0 +1,67 @@
+/* Your Membership Benefits · Figma 3282:33393 (closed) and 3282:32588 (open), 2026-12-04: title, 16, then a 328 wide
+   white list. Rows 64 each (68 for Cab, whose title wraps), and View more benefits 48; a 1 px rule between rows, included
+   in layout (closed 243 tall, open 442) */
+.section { display: flex; flex-direction: column; gap: 16px; }
+/* Dark: the eyebrow title, 20 above the list (Figma 3163:10288) */
+:global(:root[data-theme='dark']) .section { gap: 20px; }
+.list { border-radius: 16px; background: var(--surface); box-shadow: var(--surface-edge); overflow: clip; }
+.rows { display: flex; flex-direction: column; }
+.list > .item { border-top: 1px solid var(--list-rule); }
+.item + .item { border-top: 1px solid var(--list-rule); }
+
+.row, .more { transition: scale var(--press-ms, 160ms) var(--ease-out); -webkit-tap-highlight-color: transparent; }
+/* A row: 14 / 16 around the icon, the title (and its tag) and the chevron. No subtitles since 2026-11-29 (Figma). */
+.row { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 14px 16px; text-align: left; }
+/* While its details card is open the row is the card: its place in the list stays empty (BenefitDetails.tsx) */
+.away { visibility: hidden; }
+/* The icon and title, then the chevron 12 after them, centred on each other */
+.line { align-self: stretch; display: flex; align-items: center; gap: 12px; }
+/* Icon and Title: the icon, then the title 16 after it */
+.iconTitle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; }
+/* Figma's 36 × 36 gold render (contain), the same picture in both themes */
+.icon { flex: none; display: block; width: 36px; height: 36px; object-fit: contain; }
+/* The title, and Flight's tag 4 under it */
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.title { font-weight: 700; font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ color: var(--ink); text-wrap: pretty; }
+/* Used 2 times, under the title. Figma pads it 2 above and 4 below, which leaves Lato's letters 1.4 px high in the
+   22 px pill; 3 and 3 centres them (Vineel) */
+.tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--tag);
+  font-size: 0.75rem;
+  line-height: 1.3334; /* 16 / 12 */
+  color: var(--tick);
+}
+
+/* The other five rows (Figma 3064:7219; 3282:32588 since 2026-12-07): not laid out while closed. Opening lays them out at once and a window over the
+   list (clip-path) grows down to them while View more benefits and the sections below slide down (Benefits.tsx). */
+.moreWrap { display: none; }
+.moreWrap.open { display: block; }
+.moreRows { display: flex; flex-direction: column; }
+.moreRows > .item { border-top: 1px solid var(--list-rule); }
+/* View more benefits is white, so the rows it slides over stay under it until it has passed */
+.moreItem { position: relative; background: var(--surface); }
+
+/* View more benefits (Figma 3064:7805): the label and a 20 gold chevron 4 apart, centred; Lato Bold 14 / 20, #8c6420 */
+.more {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.4286; /* 20 / 14 */
+  color: var(--link);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Down while closed, up while open: half a turn on the list's spring */
+.moreChev { flex: none; rotate: 90deg; transition: rotate var(--more-t, 0.4s ease); }
+.more[aria-expanded='true'] .moreChev { rotate: -90deg; }
+
+/* Press: a benefit row and View more scale down while held (Press and hover · Press scale, Vineel 2026-11-28) */
+.row:active, .more:active { scale: var(--press-scale, 0.97); }
+@media (hover: hover) and (pointer: fine) {
+  button.row:hover :global(.chev) { translate: var(--nudge, 3px) 0; }
+}

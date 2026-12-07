@@ -1,0 +1,424 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`copy > matches the approved copy 1`] = `
+{
+  "about": {
+    "cta": "See how the program works",
+    "eligibility": "ELIGIBILITY:",
+    "intro": "India’s ultimate travel loyalty program that keeps on giving, classified into two tiers",
+    "tiers": [
+      {
+        "chips": [
+          "₹50K Spends",
+          "4 Bookings",
+        ],
+        "id": "gold",
+        "name": "Gold",
+      },
+      {
+        "chips": [
+          "₹2 Lakh Spends",
+          "4 Bookings",
+        ],
+        "id": "platinum",
+        "name": "Platinum",
+      },
+    ],
+    "title": "About MMTBLACK",
+  },
+  "appBarTitle": "MMTBLACK PLATINUM",
+  "benefits": {
+    "darkTitle": "Membership Benefits",
+    "items": [
+      {
+        "details": {
+          "cta": "Okay, Got It",
+          "image": {
+            "height": 344,
+            "src": "/assets/benefits/fnb-spa-912.webp",
+            "srcSet": "/assets/benefits/fnb-spa-608.webp 608w, /assets/benefits/fnb-spa-912.webp 912w, /assets/benefits/fnb-spa-1000.webp 1000w, /assets/benefits/fnb-spa-1216.webp 1216w",
+            "width": 304,
+          },
+          "text": "Over 4 Lakh members have enjoyed this discounts on food and beverages during their stay",
+          "title": "Enjoy Spa and dining discounts on participating hotels",
+        },
+        "icon": "/assets/icons/benefit-fnb@4x.webp",
+        "id": "fnb-spa",
+        "title": "F&B and Spa Discount",
+      },
+      {
+        "details": {
+          "cta": "Okay, Got It",
+          "image": {
+            "height": 390,
+            "src": "/assets/benefits/flight-addon-810.webp",
+            "srcSet": "/assets/benefits/flight-addon-540.webp 540w, /assets/benefits/flight-addon-810.webp 810w, /assets/benefits/flight-addon-888.webp 888w, /assets/benefits/flight-addon-1080.webp 1080w",
+            "width": 270,
+          },
+          "text": "Over 8 lakh members have also benefitted from this discount",
+          "title": "1 flight add-on discount availed",
+        },
+        "icon": "/assets/icons/benefit-flight@4x.webp",
+        "id": "flight-addon",
+        "title": "25% off on Flight Add-Ons",
+      },
+      {
+        "details": {
+          "cta": "Okay, Got It",
+          "image": {
+            "height": 364,
+            "src": "/assets/benefits/meal-upgrade-912.webp",
+            "srcSet": "/assets/benefits/meal-upgrade-608.webp 608w, /assets/benefits/meal-upgrade-912.webp 912w, /assets/benefits/meal-upgrade-1000.webp 1000w, /assets/benefits/meal-upgrade-1216.webp 1216w",
+            "width": 304,
+          },
+          "text": "34K members enjoyed complimentary meals with MMTBLACK membership",
+          "title": "Relish free meals at participating hotels",
+        },
+        "icon": "/assets/icons/benefit-meal@4x.webp",
+        "id": "meal-upgrade",
+        "title": "Free Meal Upgrade",
+      },
+      {
+        "details": {
+          "cta": "Okay, Got It",
+          "image": {
+            "height": 364,
+            "src": "/assets/benefits/hotel-credits-912.webp",
+            "srcSet": "/assets/benefits/hotel-credits-608.webp 608w, /assets/benefits/hotel-credits-912.webp 912w, /assets/benefits/hotel-credits-1000.webp 1000w, /assets/benefits/hotel-credits-1216.webp 1216w",
+            "width": 304,
+          },
+          "text": "19,112 members have saved on their spends during stays using hotel credits",
+          "title": "Enjoy complimentary hotel credits on participating hotels",
+        },
+        "icon": "/assets/icons/benefit-credits@4x.webp",
+        "id": "hotel-credits",
+        "title": "Complimentary Hotel Credits",
+      },
+      {
+        "details": {
+          "cta": "Okay, Got It",
+          "image": {
+            "height": 364,
+            "src": "/assets/benefits/early-checkin-912.webp",
+            "srcSet": "/assets/benefits/early-checkin-608.webp 608w, /assets/benefits/early-checkin-912.webp 912w, /assets/benefits/early-checkin-1000.webp 1000w, /assets/benefits/early-checkin-1216.webp 1216w",
+            "width": 304,
+          },
+          "text": "Over 1.2 Lakh members unlocked this privilege with MMTBLACK!",
+          "title": "Check-in flexibility that can enhance your stay experience",
+        },
+        "icon": "/assets/icons/benefit-checkin@4x.webp",
+        "id": "early-checkin",
+        "title": "Early Check-in & Late Check-out",
+      },
+      {
+        "details": {
+          "cta": "Okay, Got It",
+          "image": {
+            "ground": "var(--gift-ground)",
+            "height": 285,
+            "short": 0.8125,
+            "src": "/assets/benefits/gift-cards-768.webp",
+            "srcSet": "/assets/benefits/gift-cards-512.webp 512w, /assets/benefits/gift-cards-768.webp 768w",
+            "width": 256,
+          },
+          "text": "Users saved ₹12,133 on average using MMTBLACK gift cards",
+          "title": "Gift cards that can help save more on your next holiday",
+        },
+        "icon": "/assets/icons/benefit-gift@4x.webp",
+        "id": "holiday-gift-cards",
+        "title": "Holiday Gift Cards worth ₹7,500",
+      },
+      {
+        "details": {
+          "cta": "Okay, Got It",
+          "image": {
+            "height": 364,
+            "src": "/assets/benefits/cab-addon-912.webp",
+            "srcSet": "/assets/benefits/cab-addon-608.webp 608w, /assets/benefits/cab-addon-912.webp 912w, /assets/benefits/cab-addon-962.webp 962w",
+            "width": 304,
+          },
+          "text": "Users saved ₹165 on average by availing cab discounts with MMTBLACK",
+          "title": "Cab discounts that you can avail on your next trip",
+        },
+        "icon": "/assets/icons/benefit-cab@4x.webp",
+        "id": "cab-addon",
+        "title": "50% off on Outstation Cab Add-Ons",
+      },
+      {
+        "details": {
+          "cta": "Okay, Got It",
+          "image": {
+            "height": 370,
+            "src": "/assets/benefits/priority-support-1110.webp",
+            "srcSet": "/assets/benefits/priority-support-740.webp 740w, /assets/benefits/priority-support-1110.webp 1110w, /assets/benefits/priority-support-1212.webp 1212w, /assets/benefits/priority-support-1334.webp 1334w",
+            "width": 370,
+          },
+          "text": "Assured call pick-up in 30 seconds and a 24x7 priority help desk for MMTBLACK members",
+          "title": "Priority customer support",
+        },
+        "icon": "/assets/icons/benefit-support@4x.webp",
+        "id": "priority-support",
+        "title": "Priority Customer Support",
+      },
+    ],
+    "more": "View more benefits",
+    "shown": 3,
+    "title": "Your Membership Benefits",
+  },
+  "bookingsLeft": 1,
+  "compare": {
+    "gold": {
+      "name": "Gold",
+      "note": "(previous tier)",
+    },
+    "head": "Benefits",
+    "platinum": {
+      "name": "Platinum",
+      "note": "(your tier)",
+    },
+    "title": "Compare Tier Benefits",
+    "yours": "platinum",
+  },
+  "compareRows": [
+    {
+      "kind": "band",
+      "note": "(credited after payment)",
+      "title": "Assured myCash",
+    },
+    {
+      "gold": "0.5%",
+      "kind": "row",
+      "label": "On Flight Bookings",
+      "platinum": "0.75%",
+      "rule": true,
+    },
+    {
+      "gold": "1%",
+      "kind": "row",
+      "label": "On Other Bookings",
+      "platinum": "1.5%",
+      "wideNote": "For Holidays, myCash will be credited post travel completion",
+    },
+    {
+      "kind": "band",
+      "note": "(valid on select hotels only)",
+      "title": "Hotels and Homestays",
+    },
+    {
+      "gold": "Min. 10%",
+      "kind": "row",
+      "label": "Extra Discount",
+      "platinum": "Min. 10%",
+      "rule": true,
+    },
+    {
+      "gold": true,
+      "kind": "row",
+      "label": "Guaranteed Room Upgrade*",
+      "platinum": true,
+      "rule": true,
+    },
+    {
+      "gold": true,
+      "kind": "row",
+      "label": "Guaranteed Meal Upgrade*",
+      "platinum": true,
+      "rule": true,
+    },
+    {
+      "gold": true,
+      "kind": "row",
+      "label": "Guaranteed Early Check-in*",
+      "platinum": true,
+      "rule": true,
+    },
+    {
+      "gold": true,
+      "kind": "row",
+      "label": "Guaranteed Late Check-out*",
+      "platinum": true,
+      "rule": true,
+    },
+    {
+      "gold": true,
+      "kind": "row",
+      "label": "Hotel Credits*",
+      "platinum": true,
+      "rule": true,
+    },
+    {
+      "gold": true,
+      "kind": "row",
+      "label": "Discount on F&B, Spa etc.*",
+      "platinum": true,
+    },
+    {
+      "kind": "band",
+      "note": "(valid on any one flight add-on per booking)",
+      "title": "Domestic & International Flights",
+    },
+    {
+      "gold": "Flat 25%",
+      "kind": "row",
+      "label": "Discount on Flight Add-ons*",
+      "platinum": "Flat 50%",
+    },
+    {
+      "kind": "band",
+      "note": "One gift card applicable on one booking",
+      "title": "Holidays",
+    },
+    {
+      "gold": "2",
+      "kind": "row",
+      "label": "Gift card worth ₹2,500*",
+      "note": "(on bookings of ₹75,000 & more)",
+      "platinum": "1",
+      "rule": true,
+    },
+    {
+      "gold": "-",
+      "kind": "row",
+      "label": "Gift card worth ₹5,000*",
+      "note": "(on bookings of ₹1,25,000 & more)",
+      "platinum": "1",
+    },
+    {
+      "kind": "band",
+      "title": "Cabs",
+    },
+    {
+      "gold": "Flat 50%",
+      "kind": "row",
+      "label": "Discount on Outstation Cab Add-ons",
+      "note": "(valid on any one cab add-on per booking)",
+      "platinum": "Flat 100%",
+    },
+    {
+      "kind": "band",
+      "note": "Call pick-up within 30 seconds",
+      "title": "Premium Customer Support",
+    },
+    {
+      "bigTick": true,
+      "gold": true,
+      "kind": "row",
+      "label": "24x7 Priority Help Desk",
+      "platinum": true,
+    },
+  ],
+  "darkAppBarTitle": "MMTBLACK GOLD",
+  "darkCompare": {
+    "gold": {
+      "name": "Gold",
+      "note": "(your tier)",
+    },
+    "platinum": {
+      "name": "Platinum",
+      "note": "(next tier)",
+    },
+    "yours": "gold",
+  },
+  "darkMember": {
+    "tierLabel": "MMTBLACK GOLD",
+    "validity": "16 Aug 2024 - 16 Aug 2027",
+  },
+  "earnings": {
+    "items": [
+      {
+        "amount": 1086,
+        "coin": true,
+        "icon": "/assets/icons/mycash@3x.webp",
+        "id": "mycash",
+        "label": "myCash earned",
+      },
+      {
+        "amount": 956,
+        "coin": false,
+        "icon": "/assets/icons/savings-24.svg",
+        "id": "savings",
+        "label": "Savings",
+      },
+    ],
+    "period": "From 28 Jan 2025 till today",
+    "title": "Earnings and Savings",
+    "total": 2042,
+    "totalLabel": "earned and saved",
+  },
+  "floatingButton": {
+    "label": "Explore New Benefits",
+  },
+  "footer": {
+    "links": [
+      "Terms & Conditions",
+      "FAQ’s",
+    ],
+  },
+  "goal": {
+    "bookingsDone": 3,
+    "bookingsTarget": 4,
+    "darkPeriodLabel": "From 16 Aug 26 till today",
+    "deadline": "16 Aug 27",
+    "detailsCta": "View Spend Details",
+    "periodLabel": "From 16 Aug 2026 till today",
+    "spendDone": 93696,
+    "spendTarget": 200000,
+  },
+  "headline": [
+    {
+      "text": "Spend",
+    },
+    {
+      "gold": true,
+      "text": "₹1,06,304",
+    },
+    {
+      "text": "&",
+    },
+    {
+      "text": "complete",
+    },
+    {
+      "gold": true,
+      "text": "1",
+    },
+    {
+      "breakAfter": true,
+      "gold": true,
+      "text": "booking",
+    },
+    {
+      "text": "by",
+    },
+    {
+      "text": "16",
+    },
+    {
+      "text": "Aug",
+    },
+    {
+      "text": "27",
+    },
+    {
+      "text": "to",
+    },
+    {
+      "text": "continue",
+    },
+    {
+      "text": "with",
+    },
+    {
+      "text": "Platinum",
+    },
+  ],
+  "inr": [Function],
+  "member": {
+    "name": "Vineel Thota",
+    "tier": "Platinum",
+    "tierLabel": "MMTBLACK PLATINUM",
+    "validity": "16 Aug 2024 - 16 Aug 2027",
+  },
+  "spendLeft": 106304,
+}
+`;

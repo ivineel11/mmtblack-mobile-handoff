@@ -1,0 +1,20 @@
+/* The tier wash fills the backdrop frame (App.module.css .satin): 0..560 at the top of the page */
+.wash { position: absolute; inset: 0; pointer-events: none; }
+
+/* Platinum grainy's pictures (tier.ts TIER_PICTURES, a test checks the two agree), placed by Tier theme · Grainy · light
+   and dark: Horizontal and Vertical %, Size % of the frame's height (the width follows the picture's own shape, 2:1
+   light and 3:2 dark, so it always covers the frame). Web copies of the whole licensed pictures, so the dials can pan
+   across them. */
+.picture {
+  position: absolute;
+  inset: 0;
+  background-position: var(--pic-x, 50%) var(--pic-y, 0%);
+  background-size: auto var(--pic-size, 100%);
+  background-repeat: no-repeat;
+}
+:global(:root[data-theme='light'][data-tier='platinum-grainy']) .picture {
+  background-image: image-set(url('/assets/backdrop/light-spotlight-2000.webp') 1x, url('/assets/backdrop/light-spotlight-3000.webp') 2x);
+}
+:global(:root[data-theme='dark'][data-tier='platinum-grainy']) .picture {
+  background-image: image-set(url('/assets/backdrop/dark-metallic-band-1600.webp') 1x, url('/assets/backdrop/dark-metallic-band-2000.webp') 2x);
+}

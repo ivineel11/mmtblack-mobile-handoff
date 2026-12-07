@@ -1,0 +1,68 @@
+/* Compare Tier Benefits · Figma 3003:34009, 328 wide. Type in rem, unitless line heights. */
+.section { display: flex; flex-direction: column; }
+
+/* Pinned while scrolling, as on desktop: the title 28 px under the app bar (--bar: status bar + 56;
+   Vineel, 25 Nov), the tier header under the title (title 26 + its 16 below it), then the current
+   category under the header (70). Offsets are content px: the page's zoom grows them with the bar. */
+.section {
+  --pin-gap: 28px;
+  --pin-title: calc(var(--bar, 96px) + var(--pin-gap));
+  --pin-head: calc(var(--pin-title) + 42px);
+  --pin-band: calc(var(--pin-head) + 70px);
+}
+/* The 16 px between title and table is the title's own padding, in the page colour, so the rows
+   scrolling up behind the pinned title never show between it and the header */
+.sectionTitle { position: sticky; top: var(--pin-title); z-index: 3; padding-bottom: 16px; background: var(--page); }
+/* The 28 px between the app bar and the pinned title, in the page colour too, so the rows that have
+   passed the title don't show above it. It only covers the 36 px section gap when it pins. */
+.sectionTitle::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--pin-gap); background: var(--page); }
+/* Dark: the eyebrow title is 16 tall with 20 under it (Figma 3163:10288), so the header pins 36 under the title */
+:global(:root[data-theme='dark']) .section { --pin-head: calc(var(--pin-title) + 36px); }
+:global(:root[data-theme='dark']) .sectionTitle { padding-bottom: 20px; }
+/* The title lets go together with the header row: the section ends 70 px (the header) before the
+   card does, and the margin below makes up for it */
+.section { margin-bottom: 70px; }
+.card { margin-bottom: -70px; }
+
+.card { isolation: isolate; border-radius: 16px; background: var(--surface); box-shadow: var(--surface-edge), var(--shadow-table); overflow: clip; }
+.table { width: 100%; }
+/* Columns 1.4fr 1fr 1fr: 135.06 + 96.47 + 96.47 */
+.row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; }
+.cell { min-width: 0; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
+
+/* Header, 70 tall, no rule. Pinned, its rounded top corners keep the page colour outside them,
+   so the rows scrolling underneath don't show there. */
+.headRow { position: sticky; top: var(--pin-head); z-index: 2; background: var(--page); }
+.headRow::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 16px 16px 0 0; background: var(--surface); }
+.headRow { isolation: isolate; }
+.headLabel { justify-content: flex-start; font-weight: 700; font-size: 1rem; line-height: 1.5; /* 24 / 16 */ color: var(--ink-strong); }
+.headTier { align-items: center; gap: 2px; padding: 16px 8px; text-align: center; }
+.headTier > span { display: block; }
+/* The member's tier (Platinum; Gold in dark, Figma 3163:10288): #FFEBCD → white, its top corners rounded 16 (Figma 3003:34359) */
+.headYours { background: var(--tier-highlight); border-radius: 16px 16px 0 0; }
+.tierName { font-weight: 700; font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink-strong); }
+.tierNote { font-size: 0.75rem; line-height: 1.3334; /* 16 / 12 */ color: var(--text-secondary); }
+
+/* Category bands: 62 tall (44 without a note) */
+.bandRow { position: sticky; top: var(--pin-band); z-index: 1; }
+.band { grid-column: 1 / -1; gap: 2px; padding: 12px 16px; background: var(--band); }
+.band > span { display: block; }
+.bandTitle { font-weight: 700; font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ letter-spacing: 0.01em; color: var(--ink-strong); }
+.bandNote { font-size: 0.75rem; line-height: 1.3334; /* 16 / 12 */ letter-spacing: 0.01em; color: var(--text-secondary); }
+
+/* Rows. Figma: 0.5 px bottom stroke, inside, included in layout → ruled rows grow by 0.5 */
+.ruled > * { padding-bottom: 16.5px; box-shadow: inset 0 -0.5px 0 var(--row-rule); }
+.label { gap: 2px; }
+.label > span { display: block; }
+.labelText { font-weight: 700; font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ color: var(--text-secondary); }
+.labelNote { font-size: 0.75rem; line-height: 1.5; /* 18 / 12 */ color: var(--text-secondary); }
+.value { align-items: center; text-align: center; font-weight: 700; font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ color: var(--ink-strong); }
+.tick { display: block; }
+
+/* On Flight Bookings: 16 / 12 (+ the rule) → 68.5 */
+.headRow + .group .ruled > * { padding-bottom: 12.5px; }
+/* On Other Bookings, with its note below: the label 16 / 8, the values 16 / 4 → 64; then the note,
+   across the row, 4 / 16 → 56 */
+.withWide > .label { padding-bottom: 8px; }
+.withWide > .value { padding-bottom: 4px; }
+.wideRow > .wideNote { grid-column: 1 / -1; padding: 4px 16px 16px; font-size: 0.75rem; line-height: 1.5; /* 18 / 12 */ color: var(--text-secondary); }

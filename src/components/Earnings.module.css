@@ -1,0 +1,42 @@
+/* Earnings and Savings · Figma 3003:34009: title, 16, then the card, 186 tall with the period (Figma 3280:24050) */
+.section { display: flex; flex-direction: column; gap: 16px; }
+/* Dark: the eyebrow title, 20 above the card (Figma 3163:10288) */
+:global(:root[data-theme='dark']) .section { gap: 20px; }
+.card { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--surface-edge), var(--shadow-table); }
+
+/* Figma 3280:24051 "Earned": the period, 4, then the total. From 28 Jan 2025 till today Regular 12/16 */
+.earned { display: flex; flex-direction: column; gap: 4px; }
+.period { font-size: 0.75rem; line-height: 1.3334; /* 16 / 12 */ color: var(--text-secondary); }
+
+/* ₹2,042 Heavy 22/32 2% · earned and saved Regular 14: one 32 px line, as Figma sets it. The line is
+   the 22 px text's (its strut); the smaller run sits on the same baseline without making it taller. */
+.total { font-size: 1.375rem; line-height: 1.4546; /* 32 / 22 */ white-space: nowrap; }
+.total b { font-weight: 800; letter-spacing: 0.02em; color: var(--ink); }
+.totalLabel { font-size: 0.875rem; line-height: 1; color: var(--text-secondary); }
+
+.split { display: flex; gap: 12px; }
+.cell { flex: 1 1 0; min-width: 0; display: flex; }
+.earnCard {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px 12px 12px;
+  border-radius: 16px;
+  background: var(--cream-tile);
+  transition: background-color var(--colour-ms, 150ms) ease, scale var(--press-ms, 160ms) var(--ease-out);
+}
+.earnMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.icon { position: relative; display: block; width: 24px; height: 24px; }
+.icon > img { display: block; }
+/* The myCash coin: 21 px at 1.5, 1.5 in its 24 px box, as in Figma */
+.icon > .coin { position: absolute; top: 1.5px; left: 1.5px; }
+.earnText { display: flex; flex-direction: column; gap: 2px; }
+.earnAmount { font-weight: 800; font-size: 1rem; line-height: 1.5; /* 24 / 16 */ color: var(--ink); }
+.earnLabel { font-size: 0.75rem; line-height: 1.3334; /* 16 / 12 */ color: var(--text-secondary); }
+
+/* Press: scales a touch and takes the warmer tint (Press and hover); hover tints it in the preview */
+.earnCard:active { scale: var(--press-scale, 0.97); background-color: var(--tile-press); }
+@media (hover: hover) and (pointer: fine) {
+  .earnCard:hover { background-color: var(--tile-press); }
+}

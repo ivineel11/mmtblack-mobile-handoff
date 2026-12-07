@@ -1,0 +1,92 @@
+/* Progress card · Figma 3003:34009: 328 × 345, padding 20 0, gap 24, radius 16, clips its content.
+   Type in rem (Figma px ÷ 16) with unitless line heights, rounded up at the 4th decimal. */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 0;
+  border-radius: 16px;
+}
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  /* Figma fills: white 50% over --glass (white 74%) → 87% white. Figma's background blur is left
+     out: no backdrop-filter over the moving satin (CLAUDE.md, performance). */
+  background: var(--progress-fill);
+  box-shadow: var(--shadow-card), var(--progress-edge);
+}
+
+/* Headline, then the divider: a 0-height rule at the block's bottom (y 68), its 1 px line just above */
+.head { position: relative; display: flex; flex-direction: column; gap: 20px; }
+.headline {
+  padding: 0 16px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5; /* 24 / 16 */
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.gold { color: var(--link); }
+.divider { position: relative; margin: 0; border: 0; height: 0; overflow: visible; } /* hr clips by default */
+.divider::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hairline); }
+
+.details { display: flex; flex-direction: column; gap: 24px; }
+.meter { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 0 16px; }
+
+/* From 16 Aug 2026 till today: 0.5 px stroke inside, included in layout (padding 4/10/4/8 + 0.5) */
+.period {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4.5px 10.5px 4.5px 8.5px;
+  border-radius: 100px;
+  background: var(--period-fill);
+  box-shadow: inset 0 0 0 0.5px var(--period-edge);
+  font-size: 0.75rem;
+  line-height: 1.3334; /* 16 / 12 */
+  color: var(--text-secondary);
+}
+.period img { flex: none; }
+
+.tracks { align-self: stretch; display: flex; flex-direction: column; gap: 32px; }
+.track { display: flex; flex-direction: column; gap: 16px; }
+.trackLabel {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  font-size: 0.875rem;
+  line-height: 1.4286; /* 20 / 14 */
+  color: var(--text-secondary);
+}
+.trackLabel > :first-child { flex: none; }
+.trackValue { flex: 1; min-width: 0; text-align: right; color: var(--text-muted); white-space: nowrap; }
+.apart { justify-content: space-between; }
+.apart .trackValue { flex: none; }
+.trackValue b { font-weight: 700; color: var(--ink); }
+.apart .trackValue b { color: var(--ink-strong); }
+
+.rail { position: relative; height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.railFill { height: 100%; border-radius: inherit; background: var(--gold-rail); }
+
+.segments { display: flex; gap: 6px; }
+.segment { position: relative; flex: 1; height: 8px; border-radius: 999px; background: var(--segment-empty); overflow: hidden; }
+.segmentFill { position: absolute; inset: 0; border-radius: inherit; background: var(--gold-segment); }
+
+.linkRow { display: flex; justify-content: center; padding: 0 16px; }
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.4286; /* 20 / 14 */
+  color: var(--link);
+  transition: opacity var(--press-ms, 160ms) var(--ease-out);
+}
+.link:active { opacity: var(--press-opacity, 0.6); }

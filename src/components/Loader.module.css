@@ -1,0 +1,21 @@
+/* The loader layer covers the phone screen (not zoomed: sizes come in already × the page's zoom) */
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.stage { position: relative; }
+.gem { position: relative; display: block; }
+/* The gem on its way to the brand: placed by the Gem flight clip */
+.flying {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  will-change: transform;
+}

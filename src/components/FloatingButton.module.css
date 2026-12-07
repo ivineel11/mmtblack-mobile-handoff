@@ -1,0 +1,57 @@
+/* The floating button · Figma 3298:5553 (3259:20363 open, 3259:20804 minimized): centred, 16 above the navigation bar
+   (the frame's 720 + 40 = 760, the bar at 776; 40 tall since Vineel's 2026-12-05 update). Zoomed with the page (App.tsx), so it grows with it on wider phones.
+   --nav is the navigation bar's height in content px: Figma's 24 on the preview phone, the safe-area inset on a phone.
+   Absolute, not fixed, inside the screen (iOS 26 tints its bars with fixed elements at the edges). */
+.dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9; /* under the app bar (10), the benefit details and the loader (20) */
+  zoom: var(--k, 1);
+  display: flex;
+  justify-content: center;
+  padding-bottom: calc(var(--nav, 24px) + 16px);
+  pointer-events: none;
+}
+/* Figma's Drop shadow 0 1 6, rgba(221, 149, 65, 0.7), drawn around the window's shape (the pill clips inside it) */
+.float { filter: drop-shadow(0 1px 6px var(--fab-glow)); }
+/* Unclipped, so its 12 px hit area (.hit) reaches past the 40 px pill */
+.button {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: none;
+  color: var(--fab-ink);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: scale var(--press-ms, 160ms) var(--ease-out);
+}
+.button:active { scale: var(--press-scale, 0.97); }
+.button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* Open: 16 · label (Lato Bold 14/20) · 4 · the 24 px arrow · 12, 8 above and below (Figma 3259:20363, 2026-12-07; 12 and 8
+   before). The window (clip-path,
+   FloatingButton.tsx) shows its middle 40 when minimized (a 40 x 40 circle), where the arrow sits 8 from every side. */
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px 8px 16px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+/* The gold, scaled to the window so its gradient runs across what shows (Figma's minimized pill has the whole ramp) */
+.fill { position: absolute; inset: 0; background: var(--fab-fill); }
+.label {
+  position: relative;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.4286; /* 20 / 14 */
+}
+.icon { position: relative; display: block; flex: none; width: 24px; height: 24px; }
+.icon svg { display: block; }

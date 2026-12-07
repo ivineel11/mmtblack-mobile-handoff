@@ -1,0 +1,35 @@
+/* Status bar + Top App Bar · Figma 3003:34451: white 0..96 (status 40 + bar 56) when scrolled, transparent
+   at the top. Zoomed with the page (App.tsx), so it grows with it on wider phones. --status is the status
+   bar's height in content px: Figma's 40 on the preview phone, the phone's safe-area inset on a real one. */
+.appBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  zoom: var(--k, 1);
+  padding-top: var(--status, 40px);
+  pointer-events: none;
+}
+.fill { position: absolute; inset: 0; background: var(--bar-fill); }
+.bar { position: relative; height: 56px; }
+.back { position: absolute; top: 16px; left: 16px; display: block; width: 24px; height: 24px; pointer-events: auto; transition: opacity var(--press-ms, 160ms) var(--ease-out); }
+.back:active { opacity: var(--press-opacity, 0.6); }
+.back img { display: block; }
+/* Centred in the bar: the 24 px gem, 8, MMTBLACK PLATINUM (Lato Bold 14/20, 4%) */
+.title {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.4286; /* 20 / 14 */
+  letter-spacing: 0.04em;
+  color: var(--tier-ink);
+}
+.title img { display: block; flex: none; }

@@ -1,0 +1,8 @@
+/* The skeleton (Skeleton.tsx): in the zoomed page, under the content, at the bones' measured places. Its colours are the
+   page's own tokens, so each theme and tier theme gets its own: the bones are the empty rail's colour, the panels the
+   card surface's at Skeleton · Card panel %. */
+.skeleton { position: absolute; inset: 0; pointer-events: none; }
+.bone,
+.panel { position: absolute; display: block; }
+.bone { background: var(--track); }
+.panel { background: color-mix(in srgb, var(--surface) var(--panel, 60%), transparent); }

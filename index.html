@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: the page draws under the status bar; it sizes its own bars with the safe-area insets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- In a Safari tab the status bar is Safari's: it shows one flat colour, the body's (the backdrop's top edge, measured
+         on a 393 px 3x screen; src/theme.ts TOP_EDGE), so it reads as the start of the backdrop, not a grey band. Added to the
+         Home Screen it opens full screen (no Safari bars) and the backdrop itself runs under the status bar
+         (black-translucent), as long as no fixed element sits at the top edge (App.module.css .full); the page sizes its
+         bars with the safe-area insets. -->
+    <meta name="theme-color" content="#fbf5e9" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MMTBLACK" />
+    <!-- Light or dark before the first paint, so a phone in dark mode never flashes the light page (src/theme.ts keeps
+         it in step afterwards, and applies a build's VITE_THEME): ?theme=light|dark, else the phone's own setting -->
+    <!-- A tier theme (src/tier.ts, for review) the same way: ?tier=gold|platinum-grey|platinum-grainy, its backdrop's
+         top edge as the tint (TIER_EDGE, light then dark) -->
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var t = q.get('theme');
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0e0d');
+        var edges = { gold: ['#fbe2b5', '#38250e'], 'platinum-grey': ['#dfe3e8', '#252a31'], 'platinum-grainy': ['#d2d7de', '#16191e'] };
+        var tier = q.get('tier');
+        if (!Object.prototype.hasOwnProperty.call(edges, tier)) return;
+        document.documentElement.dataset.tier = tier;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', edges[tier][t === 'dark' ? 1 : 0]);
+      })();
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/app-icon-180.png" />
+    <title>MMTBLACK Platinum</title>
+    <link rel="preload" href="/fonts/lato-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lato-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lato-heavy.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

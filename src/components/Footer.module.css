@@ -1,0 +1,21 @@
+/* Figma 3326:3051: 24 below Compare, a centred row 18 tall, 8 between the links and the 4 px dot.
+   Links: Lato Regular 12 / 18, #008cff (dark: a lighter blue, global.css --footer-link). Dot: #d8d8d8. */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 0 16px;
+}
+.link {
+  font-size: 0.75rem;
+  line-height: 1.5; /* 18 / 12 */
+  color: var(--footer-link);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  --hit: -12px -4px;
+}
+.link:focus-visible { outline: 2px solid var(--footer-link); outline-offset: 2px; border-radius: 4px; }
+.dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--footer-dot); }

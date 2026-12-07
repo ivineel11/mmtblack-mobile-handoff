@@ -1,0 +1,12 @@
+{
+  "name": "MMTBLACK Platinum",
+  "short_name": "MMTBLACK",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf5e9",
+  "theme_color": "#fbf5e9",
+  "icons": [
+    { "src": "/icons/app-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icons/app-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

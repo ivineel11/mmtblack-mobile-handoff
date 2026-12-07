@@ -1,0 +1,53 @@
+/* A phone: the page fills the screen. A wider window (the preview): the page on a phone of the
+   Preview panel's size, centred, scaled down to fit a short window. */
+/* Absolute, not fixed: Safari on iOS 26 fills its status bar with the colour of a fixed element at the top edge.
+   With none there, a Home Screen app shows the page itself behind the clock (the satin). .screen paints the page colour. */
+.full { position: absolute; inset: 0; }
+.stage { position: fixed; inset: 0; display: grid; place-items: center; background: var(--stage); }
+/* Keep the phone clear of the timeline dock (App.tsx DOCK) */
+:root[data-dials] .stage { padding-bottom: 72px; }
+.screen { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; background: var(--page); }
+/* The preview phone: tooling, not design */
+.device { flex: none; border-radius: 24px; box-shadow: 0 0 0 1px var(--device-ring), 0 24px 60px -24px var(--device-shadow); }
+
+/* The page scrolls inside the screen (on a real phone and in the preview alike), so sticky rows,
+   the app bar and the reveals behave the same in both. No scroll while the loader is up. */
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scroller::-webkit-scrollbar { display: none; }
+.scroller[data-locked] { overflow-y: hidden; }
+
+/* The page, laid out at 360 (or wider, with Grow with width below 100%) and zoomed by --k:
+   type, spacing, icons and radii grow together (layout.ts) */
+.page { position: relative; zoom: var(--k, 1); }
+/* Figma "Backdrop · Satin fold": 0..560 at the top of the page, scrolling with it */
+.satin { position: absolute; top: 0; left: 0; width: 100%; height: 560px; pointer-events: none; }
+.canvas { display: block; width: 100%; height: 100%; }
+
+/* Figma 3003:34009: the content starts 20 below the status bar (y 60); 16 px sides; the hero 32
+   below the brand, the body 36 below the hero. Since Figma 3259:20838 (2026-12-07) the footer sits 24 under Compare,
+   then 16 + the navigation bar (29 + the bar after Compare before) */
+.content {
+  position: relative;
+  margin: 0 auto;
+  padding: calc(var(--status, 40px) + 20px) 0 calc(16px + var(--nav, 24px));
+}
+/* Both clip their content, as the Figma frames do: the Earnings card's and the Compare table's
+   shadows (0 16 30 -24) stop at the frame's bottom edge, where each card ends. overflow: clip (not
+   hidden) keeps the Compare table's sticky rows working. */
+.hero { display: flex; flex-direction: column; gap: 36px; padding: 32px 16px 0; overflow: clip; }
+.body { display: flex; flex-direction: column; gap: 36px; padding: 36px 16px 0; overflow: clip; }
+/* About and Compare, one block so they slide together as the Benefits list opens (Benefits.tsx); same gap as .body */
+.belowBenefits { display: flex; flex-direction: column; gap: 36px; }
+/* Dark, with the eyebrow titles (Figma 3163:10288, then Vineel's Claude Design edit, 2026-12-05): 44 between every
+   section, from the progress card down to Compare */
+:global(:root[data-theme='dark']) .hero { gap: 44px; }
+:global(:root[data-theme='dark']) .body { gap: 44px; padding-top: 44px; }
+:global(:root[data-theme='dark']) .belowBenefits { gap: 44px; }

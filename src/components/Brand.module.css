@@ -1,0 +1,26 @@
+/* Brand · Figma 3003:34009: 328 wide (16 px sides), 142 tall, centred. Type in rem (Figma px ÷ 16) with
+   unitless line heights, rounded up at the 4th decimal; letter spacing in em (Figma % ÷ 100). */
+.brand { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px; text-align: center; }
+.gem { position: relative; display: block; width: 56px; height: 56px; flex: none; }
+.gem img { display: block; width: 100%; height: 100%; }
+.loop { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.text { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.name { font-weight: 800; font-size: 1.125rem; line-height: 1.4445; /* 26 / 18 */ letter-spacing: 0.012em; color: var(--ink-strong); }
+.tier { font-weight: 700; font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ letter-spacing: 0.05em; color: var(--tier-ink); }
+.validity { font-weight: 400; font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ letter-spacing: 0.015em; color: var(--text-secondary); }
+
+/* Dark, Vineel's Gold Dark frame (Figma 3163:10288): 120 tall, the gem 16 above the text. The tier line is Lato Heavy
+   16/24 in a gold gradient across its own width. */
+:global(:root[data-theme='dark']) .brand { gap: 16px; }
+:global(:root[data-theme='dark']) .tier {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.5; /* 24 / 16 */
+  letter-spacing: 0.04375em;
+  /* Figma leaves the tracking off after the last letter, CSS doesn't */
+  margin-right: -0.04375em;
+  background-image: linear-gradient(90deg, #c58314 0%, #f6d7a4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

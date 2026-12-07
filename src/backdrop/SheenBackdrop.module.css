@@ -1,0 +1,5 @@
+/* The 64 × 92 field stretched over the frame; the browser's smooth scaling does the rest.
+   Zoomed 6 % like the studio's, so the field's edges sit outside the frame. */
+.frame { position: relative; overflow: hidden; }
+.field { display: block; width: 100%; height: 100%; transform: scale(1.06); image-rendering: auto; }
+

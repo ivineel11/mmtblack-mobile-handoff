@@ -1,0 +1,28 @@
+/* DialKit layout fixes for this prototype (see dialLayout.ts) */
+
+/* The panel stops above the timeline dock instead of covering its right end */
+.dialkit-panel:not([data-mode='inline']) {
+  max-height: calc(100vh - 16px - var(--dial-dock-space, 16px)) !important;
+}
+.dialkit-panel:not([data-mode='inline']) .dialkit-panel-inner {
+  max-height: calc(100vh - 16px - var(--dial-dock-space, 16px)) !important;
+  overflow-y: auto;
+}
+
+/* Wide enough for the longest clip names (Booking segments, Earnings heading), which
+   the default 96 px column cut off against the bars */
+.dialkit-timeline-section {
+  --dial-timeline-label-w: 150px;
+}
+@media (max-width: 720px) {
+  .dialkit-timeline-section {
+    --dial-timeline-label-w: 120px;
+  }
+}
+
+/* Bars picked with Shift-click (timelineSelect.ts): outlined like DialKit's open clip */
+.dialkit-timeline-clip[data-picked] {
+  box-shadow:
+    0 0 0 2px var(--dial-text-root),
+    inset 0 0 0 999px var(--dial-timeline-clip-overlay);
+}

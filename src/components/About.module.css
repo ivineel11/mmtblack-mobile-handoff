@@ -1,0 +1,127 @@
+/* About MMTBLACK · Figma 3003:34009: title, 16, then a 328 × 262 white card (padding 16, gap 16) */
+.section { display: flex; flex-direction: column; gap: 16px; }
+.tile { display: flex; flex-direction: column; gap: 16px; padding: 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--surface-edge); overflow: clip; }
+.intro { font-size: 0.875rem; line-height: 1.4286; /* 20 / 14 */ color: var(--text-secondary); }
+
+/* The tier cards scroll sideways and run to the white card's edges (16 px in from each at rest).
+   The extra 12 px above and below keep their shadows from being cut by the scroller. */
+.cards {
+  display: flex;
+  gap: 16px;
+  margin: -12px -16px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+.cards::-webkit-scrollbar { display: none; }
+
+/* Gold 221 × 138, Platinum 238 × 138: 1 px white 55% stroke inside (in the padding), padding
+   12/16/16, gap 16, radius 16 */
+.card {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  height: 138px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 13px 17px 17px;
+  border-radius: 16px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: 0 6px 16px -12px rgba(60, 40, 10, 0.32);
+  background-origin: border-box;
+  background-size: 100% 100%;
+  transition: scale var(--press-ms, 160ms) var(--ease-out);
+}
+.card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); pointer-events: none; }
+.card:active { scale: var(--press-scale, 0.97); }
+/* Figma's image crops, exported at 3x (scripts/make-mobile-assets.py) */
+.gold { width: 221px; background-image: url('/assets/tier-gold@3x.webp'); }
+.platinum { width: 238px; background-image: url('/assets/tier-platinum@3x.webp'); }
+.softness { position: absolute; inset: 0; z-index: -1; }
+.gold .softness { background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.3) 55%, rgba(255, 255, 255, 0.3) 100%); }
+.platinum .softness { background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.3) 55%, rgba(255, 255, 255, 0.5) 100%); }
+
+/* The name's text box fills the card, so the gradient runs across that width, as in Figma */
+.tierName {
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.4546; /* 32 / 22 */
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gold .tierName { background-image: linear-gradient(91.745deg, #e89c32 0.25935%, #201504 32.634%); }
+.platinum .tierName { background-image: linear-gradient(91.904deg, #d69131 0.25935%, #201504 32.634%); }
+
+.eligibility { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-size: 0.75rem; line-height: 1.3334; /* 16 / 12 */ letter-spacing: 0.04em; color: var(--text-secondary); }
+.chips { display: flex; gap: 8px; }
+.chip {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 1000px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.3334; /* 16 / 12 */
+  color: var(--ink-strong);
+  white-space: nowrap;
+  /* Figma's iOS glass chip (fills + GLASS + inner shadows) flattened to what it renders, as on
+     desktop: a neutral veil, darker under the top rim and lighter toward the bottom, bright bottom rim */
+  background: linear-gradient(180deg, rgba(244, 244, 243, 0.65) 0%, rgba(231, 231, 230, 0.65) 18%, rgba(249, 249, 248, 0.65) 92%);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    1.25px 0 0 -0.75px #d0d0d0,
+    -1.25px 0 0 -0.75px #d0d0d0,
+    0 0 0 0.5px #e8e8e8,
+    0 8px 15px rgba(0, 0, 0, 0.02);
+}
+
+.ctaRow { display: flex; justify-content: center; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.4286; /* 20 / 14 */
+  color: var(--link);
+  transition: opacity var(--press-ms, 160ms) var(--ease-out);
+}
+.cta:active { opacity: var(--press-opacity, 0.6); }
+
+/* Dark mode (global.css), Figma 3163:10288 (Vineel, 2026-12-01). Gold: its picture under the "Warm gold" tone multiplied
+   over it (Vineel, 2026-11-29: option C of five brighter tones), its name running from gold into ivory across the word,
+   the ELIGIBILITY label lifted so it stays readable on the brighter card, dark glass chips with a lit top rim, no stroke.
+   Platinum: its own picture (the light card's) under a cool graphite tone, a silver name, the label and chips quieter,
+   a 1 px warm hairline inside and a deeper shadow. */
+:global(:root[data-theme='dark']) .card {
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.7);
+}
+:global(:root[data-theme='dark']) .card::after { box-shadow: none; }
+:global(:root[data-theme='dark']) .softness { mix-blend-mode: multiply; }
+:global(:root[data-theme='dark']) .softness { background: linear-gradient(180deg, #927548 0%, #66512f 100%); }
+:global(:root[data-theme='dark']) .eyebrow { color: rgba(255, 244, 228, 0.82); }
+/* Figma's gradient spans the word's own 64 px box; the name's box here is the card's 187, so the stops sit in its first 64 */
+:global(:root[data-theme='dark']) .gold .tierName { background-image: linear-gradient(93.487deg, #f0b860 0.484%, #f6ecdc 34.405%); }
+:global(:root[data-theme='dark']) .chip {
+  background: linear-gradient(180deg, rgba(255, 244, 228, 0.1) 0%, rgba(255, 244, 228, 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 228, 0.12),
+    0 0 0 0.5px rgba(255, 244, 228, 0.12),
+    0 8px 15px rgba(0, 0, 0, 0.12);
+}
+:global(:root[data-theme='dark']) .platinum { box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.7), 0 8px 20px -12px rgba(0, 0, 0, 0.7); }
+:global(:root[data-theme='dark']) .platinum::after { box-shadow: inset 0 0 0 1px rgba(255, 240, 215, 0.12); }
+:global(:root[data-theme='dark']) .platinum .softness { background: linear-gradient(180deg, #3e4148 0%, #2c2e33 55%, #2c2e33 100%); }
+:global(:root[data-theme='dark']) .platinum .tierName { background-image: linear-gradient(91.904deg, #c7ddea 0.25935%, #ffffff 62.653%); }
+:global(:root[data-theme='dark']) .platinum .eyebrow { color: var(--text-secondary); }
+:global(:root[data-theme='dark']) .platinum .chip { background: rgba(255, 244, 228, 0.08); }
