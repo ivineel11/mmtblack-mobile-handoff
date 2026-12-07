@@ -113,7 +113,7 @@ Times are from when the skeleton appeared. If loading takes longer, everything a
 
 ## 3. Numbers roll up
 
-**Figma:** the progress card in 3003:34009 (Completed Spends ₹93,696, Completed Bookings 2).
+**Figma:** the progress card in 3003:34009 (Completed Spends ₹93,696 / ₹2,00,000, Completed Bookings 3 of 4).
 
 **Trigger:** the intro, at the same time as the sections.
 

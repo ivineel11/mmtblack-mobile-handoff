@@ -4,7 +4,7 @@ This is the MMTBLACK member landing for phones, in the light theme, showing a Pl
 
 | Start here | |
 | --- | --- |
-| **See it** | [Live](https://mmtblack-mobile-handoff.vercel.app), as it should ship · [Inspect](https://mmtblack-mobile-handoff.vercel.app/inspect/), with the tuning panel and the intro timeline |
+| **See it** | [Live](https://mmtblack-mobile-handoff.vercel.app), as it should ship · [Inspect](https://mmtblack-mobile-handoff.vercel.app/inspect/), with the tuning panel and the intro timeline · [Hub](https://mmtblack-mobile-handoff.vercel.app/hub/), every interaction as a clip at real speed and 4× slower, with its values |
 | **Every motion value** | [`src/spec/motion.ts`](src/spec/motion.ts), one plain file |
 | **Every interaction, one by one** | [`docs/interactions.md`](docs/interactions.md): what triggers it, what moves, its values, reduced motion and the test that guards it |
 | **Every string and number** | [`src/data/landing.ts`](src/data/landing.ts) (see [Data](#data) below) |
@@ -16,8 +16,9 @@ This is the MMTBLACK member landing for phones, in the light theme, showing a Pl
 | --- | --- |
 | https://mmtblack-mobile-handoff.vercel.app | **Live:** the page as it should ship. No tuning tools; every motion value comes from `src/spec/motion.ts`. |
 | https://mmtblack-mobile-handoff.vercel.app/inspect/ | **Inspect:** the same page with the tuning panel (top right) and the intro timeline (bottom). You can scrub the intro, slow it down, or open any value. Changes stay in your own browser. |
+| https://mmtblack-mobile-handoff.vercel.app/hub/ | **Hub:** every interaction as a clip at real speed and 4× slower, the intro as a timeline, and every motion value. Its values are read from `src/spec/motion.ts` when it's built, so they always match the code. |
 
-Open them on a phone for the real feel. On a computer the page shows inside a preview phone. Both links deploy from `main` on every push (Vercel project `mmtblack-mobile-handoff`, Node 22). Vercel runs the unit tests first, and a failing test stops the deploy. `npm run build:links` makes both into `dist/` locally.
+Open them on a phone for the real feel. On a computer the page shows inside a preview phone. All three deploy from `main` on every push (Vercel project `mmtblack-mobile-handoff`, Node 22). Vercel runs the unit tests first, and a failing test stops the deploy. `npm run build:links` makes them into `dist/`, `dist/inspect/` and `dist/hub/` locally.
 
 Useful additions to either link:
 
@@ -47,6 +48,8 @@ To open it on a phone on the same Wi-Fi, run `npm run proto -- --host` and open 
 | `npm test` | Unit tests (Vitest, ~1 s), then layout and behaviour tests (Playwright, ~1 min) |
 | `npm run build:links` | Both links into `dist/` (live) and `dist/inspect/` |
 | `npm run preview:single` | One self-contained `dist/preview.html` (every font and image inlined) |
+| `npm run hub` | The hub on http://localhost:5187/hub/ |
+| `npm run clips` | Remakes the hub's clips (`hub/public/clips`); needs ffmpeg. `npm run clips -- swipe` remakes one |
 
 ## Scope
 
@@ -89,6 +92,7 @@ Every file below is production code unless marked **prototype-only**.
 | `src/dev/` | **Prototype-only.** DialKit's tuning panel and timeline dock, for the inspect build. The live build never loads it |
 | `public/` | Fonts, icons, the logo's still and loops, the benefit pictures, the About card backgrounds |
 | `e2e/`, `src/**/*.test.ts` | Tests (see [Tests](#tests)) |
+| `hub/` | The hub page (built with `vite.hub.config.ts`) and its clips. `scripts/record-clips.mjs` records them |
 | `reference/` | Figma renders of the landing and its scrolled state, for comparing by eye, and the floating button's arrow |
 | `scripts/` | How the assets were made from Figma exports and the logo render. You won't need these to build |
 
