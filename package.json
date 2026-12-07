@@ -7,6 +7,7 @@
     "dev": "vite --open",
     "proto": "vite --port 5182 --strictPort --open",
     "build": "vite build",
+    "build:links": "VITE_DIALS=0 VITE_LOADING=page vite build && VITE_LOADING=page vite build --base /inspect/ --outDir dist/inspect --emptyOutDir",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "preview:single": "vite build && node scripts/inline-preview.mjs",

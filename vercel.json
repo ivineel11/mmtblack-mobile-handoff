@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run test:unit && npm run build:links",
+  "outputDirectory": "dist",
+  "redirects": [{ "source": "/inspect", "destination": "/inspect/", "permanent": false }]
+}
