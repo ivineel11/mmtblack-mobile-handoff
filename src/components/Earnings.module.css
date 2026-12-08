@@ -6,7 +6,7 @@
 .earned { display: flex; flex-direction: column; gap: 4px; }
 .period { font-size: 0.75rem; line-height: 1.3334; /* 16 / 12 */ color: var(--text-secondary); }
 
-/* ₹2,042 Heavy 22/32 2% · earned and saved Regular 14: one 32 px line, as Figma sets it. The line is
+/* ₹2,042 Heavy 22/32 2% · saved so far Regular 14: one 32 px line, as Figma sets it. The line is
    the 22 px text's (its strut); the smaller run sits on the same baseline without making it taller. */
 .total { font-size: 1.375rem; line-height: 1.4546; /* 32 / 22 */ white-space: nowrap; }
 .total b { font-weight: 800; letter-spacing: 0.02em; color: var(--ink); }

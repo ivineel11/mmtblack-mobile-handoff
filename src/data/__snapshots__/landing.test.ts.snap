@@ -331,7 +331,7 @@ exports[`copy > matches the approved copy 1`] = `
     "period": "From 28 Jan 2025 till today",
     "title": "Earnings and Savings",
     "total": 2042,
-    "totalLabel": "earned and saved",
+    "totalLabel": "saved so far",
   },
   "floatingButton": {
     "label": "Explore New Benefits",

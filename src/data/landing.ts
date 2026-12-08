@@ -49,7 +49,8 @@ export const earnings = {
   /** Figma 3280:24052 */
   period: 'From 28 Jan 2025 till today',
   total: 2042,
-  totalLabel: 'earned and saved',
+  /** Vineel, 2026-12-08 (was "earned and saved") */
+  totalLabel: 'saved so far',
   items: [
     { id: 'mycash', amount: 1086, label: 'myCash earned', icon: '/assets/icons/mycash@3x.webp', coin: true },
     { id: 'savings', amount: 956, label: 'Savings', icon: '/assets/icons/savings-24.svg', coin: false },
