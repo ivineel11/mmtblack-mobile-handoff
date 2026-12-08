@@ -94,6 +94,12 @@ function EntryView({ e }: { e: Entry }) {
   );
 }
 
+/** A staggered clip's bars stack from 4 px down the track, 1 px apart (Figma 3354:112) */
+function stackedBar(items: number, i: number) {
+  const h = Math.max(4, 20 / items);
+  return { top: `${4 + i * (h + 1)}px`, height: `${h}px` };
+}
+
 /** The intro as a timeline: one bar per clip, and the later items of a staggered clip in a lighter tone */
 function IntroChart() {
   const D = INTRO.duration;
@@ -115,7 +121,7 @@ function IntroChart() {
                 <span
                   key={i}
                   className={`bar${i ? ' later' : ''}`}
-                  style={{ left: pct(c.at + (i * stagger) / 1000), width: pct(c.duration), top: items > 1 ? `${4 + i * (20 / items)}px` : undefined, height: items > 1 ? `${Math.max(4, 20 / items)}px` : undefined }}
+                  style={{ left: pct(c.at + (i * stagger) / 1000), width: pct(c.duration), ...(items > 1 && stackedBar(items, i)) }}
                   title={`${group} · ${name}${items > 1 ? ` (item ${i + 1})` : ''}: ${+(c.at + (i * stagger) / 1000).toFixed(3)} s → ${+(c.at + (i * stagger) / 1000 + c.duration).toFixed(3)} s`}
                 />
               ))}
