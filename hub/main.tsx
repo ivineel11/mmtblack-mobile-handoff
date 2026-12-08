@@ -194,7 +194,7 @@ function Hub() {
   return (
     <>
       <header className="hero">
-        <p className="eyebrow">Hand-off v1.0 · light theme · Platinum, renewal state</p>
+        <p className="eyebrow">Hand-off v1.0 · light theme</p>
         <h1>Black Mobile Landing</h1>
         <p className="lede">
           Every interaction on the page at real speed and four times slower, with its exact values. The values on this page are read from <code>src/spec/motion.ts</code> when it’s built, so they always match the code. Open the clips on a phone and the live link side by side for the real feel.
