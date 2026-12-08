@@ -139,25 +139,47 @@ function IntroChart() {
   );
 }
 
-/** Every value in the spec, as nested tables */
-function Values({ value, path }: { value: unknown; path: string }) {
-  if (value && typeof value === 'object' && !Array.isArray(value)) {
-    return (
-      <table className="all">
-        <tbody>
-          {Object.entries(value).map(([k, v]) => (
-            <tr key={k}>
-              <th scope="row">{k}</th>
-              <td>
-                <Values value={v} path={`${path}.${k}`} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    );
+type Plain = Record<string, unknown>;
+const isPlain = (v: unknown): v is Plain => !!v && typeof v === 'object' && !Array.isArray(v);
+const show = (v: unknown) => (Array.isArray(v) ? `[${v.join(', ')}]` : String(v));
+
+/** A small group of plain values (from: { opacity: 0, y: 16 }) reads best on one line */
+function oneLine(o: Plain) {
+  const entries = Object.entries(o);
+  if (entries.length > 4 || entries.some(([, v]) => isPlain(v))) return null;
+  return entries.map(([k, v]) => `${k} ${show(v)}`).join(', ');
+}
+
+type ValueRow = { depth: number; key: string; value?: string };
+function flatten(o: Plain, depth = 0, rows: ValueRow[] = []) {
+  for (const [key, v] of Object.entries(o)) {
+    const line = isPlain(v) ? oneLine(v) : show(v);
+    if (line !== null) rows.push({ depth, key, value: line });
+    else {
+      rows.push({ depth, key });
+      flatten(v as Plain, depth + 1, rows);
+    }
   }
-  return <span className="mono">{Array.isArray(value) ? `[${value.join(', ')}]` : String(value)}</span>;
+  return rows;
+}
+
+/** Every value in the spec: one table per part, nested groups indented, so the values line up in one column */
+function Values({ value }: { value: unknown }) {
+  if (!isPlain(value)) return <span className='mono'>{show(value)}</span>;
+  return (
+    <table className='all'>
+      <tbody>
+        {flatten(value).map((r, i) => (
+          <tr key={i} className={r.value === undefined ? 'group' : undefined}>
+            <th scope='row' style={{ paddingLeft: r.depth * 20 }}>
+              {r.key}
+            </th>
+            <td>{r.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 }
 
 function Hub() {
@@ -217,12 +239,12 @@ function Hub() {
         </p>
         <details className="allValues">
           <summary>The intro</summary>
-          <Values value={INTRO} path="INTRO" />
+          <Values value={INTRO} />
         </details>
         {Object.entries(MOTION).map(([k, v]) => (
           <details className="allValues" key={k}>
             <summary>{k}</summary>
-            <Values value={v} path={k} />
+            <Values value={v} />
           </details>
         ))}
       </section>
