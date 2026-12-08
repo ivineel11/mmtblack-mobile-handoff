@@ -129,12 +129,16 @@ test.describe('intro', () => {
 
   // Vineel (2026-11-30): inside Spend details, Completed Spends and Completed Bookings roll up while their bars fill;
   // the headline amount stays still
-  test("the new tag plays from its first frame as the benefits list comes in, 12 after F&B's title", async ({ page }) => {
+  test("the new tag plays from its first frame once it's on screen, 12 after F&B's title", async ({ page }) => {
     await page.goto('/?bars=show');
     // While the skeleton shows, there is no picture yet, so the animation can't start unseen
     await expect(page.locator('main')).toHaveAttribute('aria-busy', 'true');
     await expect(page.locator('[data-new-tag] img')).toHaveCount(0);
     await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false', { timeout: 15_000 });
+    // The list has come in below the first screen: still no picture until it's scrolled to
+    await page.waitForTimeout(3000);
+    await expect(page.locator('[data-new-tag] img')).toHaveCount(0);
+    await scrollTo(page, 300);
     // A fresh blob URL per play, so it starts from its first frame
     await expect(page.locator('[data-new-tag] img')).toHaveAttribute('src', /^blob:/, { timeout: 5000 });
     await expect(page.locator('[data-new-tag] img')).toHaveAttribute('alt', 'new');

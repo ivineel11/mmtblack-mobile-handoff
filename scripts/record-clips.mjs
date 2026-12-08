@@ -107,13 +107,14 @@ async function recorder(page) {
   };
 }
 
-/** Frames (each shown until the next one) → an H.264 MP4 at 60 fps, cropped to `crop` (CSS px) if given */
-function encode({ dir, frames, end }, name, crop) {
+/** Frames (each shown until the next one) → an H.264 MP4 at 60 fps, cropped to `crop` (CSS px) if given, each frame
+ *  held `stretch` times as long */
+function encode({ dir, frames, end }, name, crop, stretch = 1) {
   if (frames.length < 2) throw new Error(`${name}: only ${frames.length} frames`);
   let list = '';
   frames.forEach((f, i) => {
     const next = i + 1 < frames.length ? frames[i + 1].t : end;
-    list += `file '${f.file}'\nduration ${Math.max(0.001, next - f.t).toFixed(4)}\n`;
+    list += `file '${f.file}'\nduration ${(Math.max(0.001, next - f.t) * stretch).toFixed(4)}\n`;
   });
   list += `file '${frames.at(-1).file}'\n`;
   writeFileSync(join(dir, 'list.txt'), list);
@@ -383,6 +384,22 @@ const scenes = [
       await h.wait(600);
     },
   },
+  {
+    // The tag's WebP keeps its own time, so neither ?slow=4 nor the slowed clock reaches it: the 4x clip is the 1x
+    // recording stretched
+    // It plays the first time it's on screen: the scroll down to the list starts it
+    id: 'new-tag',
+    url: '/?bars=show&load=0',
+    stretch: true,
+    setup: async (h) => h.ready(),
+    play: async (h, page) => {
+      await h.wait(400);
+      const top = await page.evaluate((s) => document.querySelector(s).getBoundingClientRect().top, LIST);
+      await h.scroll(Math.round(top - 162), 900);
+      await h.wait(6600); // the tag's 6 s, then a beat on its last frame
+    },
+    clips: [{ id: 'new-tag', crop: async (h) => h.box('section[aria-labelledby="benefits-title"]', 12) }],
+  },
 ];
 
 // ── Run ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -400,12 +417,14 @@ try {
     const clips = scene.clips ?? [{ id: scene.id }];
     if (only && !clips.some((c) => c.id.includes(only))) continue;
     for (const k of [1, 4]) {
+      // A stretched scene plays at real speed and its 4x clip holds each frame k times as long
+      const live = scene.stretch ? 1 : k;
       const context = await browser.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: SCALE });
       const page = await context.newPage();
       await page.addInitScript(fingerScript, { clockRate: scene.slowClock && k > 1 ? 1 / k : 1 });
-      const h = helpers(page, k);
+      const h = helpers(page, live);
       const rec = await recorder(page);
-      const url = `http://localhost:${PORT}${scene.url}${!scene.slowClock && k > 1 ? `&slow=${k}` : ''}`;
+      const url = `http://localhost:${PORT}${scene.url}${!scene.slowClock && live > 1 ? `&slow=${k}` : ''}`;
       if (scene.recordFromLoad) {
         await page.goto('about:blank');
         await rec.start();
@@ -433,8 +452,9 @@ try {
           execFileSync('cp', [f.file, file]);
           return { ...f, file };
         });
-        const out = encode({ dir: copy, frames, end: taken.end }, `${c.id}-${k}x`, crops[i]);
-        console.log(`${c.id}-${k}x`, `${frames.length} frames`, `${(taken.end - frames[0].t).toFixed(1)} s`, out.replace(ROOT + '/', ''));
+        const stretch = k / live;
+        const out = encode({ dir: copy, frames, end: taken.end }, `${c.id}-${k}x`, crops[i], stretch);
+        console.log(`${c.id}-${k}x`, `${frames.length} frames`, `${((taken.end - frames[0].t) * stretch).toFixed(1)} s`, out.replace(ROOT + '/', ''));
       });
       rmSync(taken.dir, { recursive: true, force: true });
       await context.close();

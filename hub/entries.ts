@@ -1,5 +1,5 @@
 /**
- * The hub's sixteen entries, in docs/interactions.md's order. Each one's values are read from the motion spec when the hub
+ * The hub's seventeen entries, in docs/interactions.md's order. Each one's values are read from the motion spec when the hub
  * is built, so they can't drift from the code; the words are a short summary of the spec's entry, which links from it.
  */
 import {
@@ -308,6 +308,19 @@ export const ENTRIES: Entry[] = [
       'As the table scrolls under the app bar, its title pins 28 px under the bar, then the header row with the member’s tier, then the current category. No animation: CSS position: sticky in a div table.',
     clip: 'compare',
     rows: [['Pins', 'title at bar + 28, header + 42, category + 70', 'CompareTable.module.css']],
+  },
+  {
+    n: 17,
+    anchor: '17-the-new-tag',
+    title: 'The "New" Tag',
+    when: 'Once loaded',
+    summary:
+      'Beside F&B and Spa Discount, 12 after its title. The first time it comes on screen (once the list is in), an animated WebP plays once, about 6 s: the outlined "new" fills with a moving gradient and stays filled. With reduced motion only its last frame shows. The 4× clip is the real-speed recording slowed down, as the picture keeps its own time.',
+    clip: 'new-tag',
+    rows: [
+      ['Files', 'tag-new.webp, tag-new-still.webp', 'public/assets/icons/'],
+      ['Size', '32 × 14, 12 after the title', 'Benefits.module.css'],
+    ],
   },
 ];
 

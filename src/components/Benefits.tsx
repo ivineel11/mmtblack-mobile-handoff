@@ -232,7 +232,7 @@ export function RowFace({ benefit: b, still = false }: { benefit: Benefit; still
   );
 }
 
-/** The benefit list's place in the Sections cascade: the tag plays from when it starts to fade in */
+/** The benefit list's place in the Sections cascade: the tag waits for it to start fading in */
 const BENEFITS_IN = SECTIONS.indexOf('benefits');
 const blobs = new Map<string, Promise<Blob>>();
 const blobOf = (src: string) => {
@@ -242,51 +242,71 @@ const blobOf = (src: string) => {
 };
 
 /**
- * The "new" tag: plays once from its first frame as the list comes in, and again on each replay of the intro (each play
- * a fresh blob URL: the browser shares one animation between images of one URL, and this one stops on its last frame).
- * Reduced motion and the details card show the last frame (Vineel, 2026-12-08).
+ * The "new" tag: plays once from its first frame the first time it is on screen after the list has started to come in
+ * (on a 360 × 800 phone the list is below the first screen), and again on each replay of the intro. Each play is a fresh
+ * blob URL: the browser shares one animation between images of one URL, and this one stops on its last frame. Reduced
+ * motion and the details card show the last frame (Vineel, 2026-12-08).
  */
 function NewTagImage({ tag, still }: { tag: NewTag; still: boolean }) {
   const { reduced } = useBoot();
   const animated = !still && !reduced;
+  const box = useRef<HTMLSpanElement>(null);
   const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!animated) return;
+    const el = box.current;
+    if (!animated || !el) return;
     const opacity = clipValue(SECTIONS_CLIP, 'opacity', BENEFITS_IN);
     let alive = true;
-    let wanted = false;
+    let entered = false;
+    let seen = false;
     let url: string | null = null;
-    const drop = () => {
-      if (url) URL.revokeObjectURL(url);
-      url = null;
-      setSrc(null);
-    };
-    const update = (o: number) => {
-      if (o > 0 === wanted) return;
-      wanted = o > 0;
-      if (!wanted) return drop();
+    const play = () => {
+      if (!entered || !seen || url) return;
       blobOf(tag.src).then(
         (b) => {
-          if (!alive || !wanted || url) return;
+          if (!alive || !entered || url) return;
           url = URL.createObjectURL(b);
           setSrc(url);
         },
-        () => alive && wanted && setSrc(tag.src),
+        () => alive && entered && setSrc(tag.src),
       );
     };
-    update(opacity.get());
-    const off = opacity.on('change', update);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e?.isIntersecting) return;
+      seen = true;
+      play();
+    });
+    const onOpacity = (o: number) => {
+      if (o > 0 === entered) return;
+      entered = o > 0;
+      if (entered) {
+        void blobOf(tag.src); // fetched ahead, so the picture is there the moment it's seen
+        return play();
+      }
+      // A replay of the intro: back to waiting, and to being seen again
+      if (url) URL.revokeObjectURL(url);
+      url = null;
+      seen = false;
+      setSrc(null);
+      io.unobserve(el);
+      io.observe(el);
+    };
+    io.observe(el);
+    onOpacity(opacity.get());
+    const off = opacity.on('change', onOpacity);
     return () => {
       alive = false;
       off();
-      drop();
+      io.disconnect();
+      if (url) URL.revokeObjectURL(url);
+      setSrc(null);
     };
   }, [animated, tag.src]);
 
   const shown = animated ? src : tag.still;
   return (
-    <span className={s_.newTag} data-new-tag="">
+    <span ref={box} className={s_.newTag} data-new-tag="">
       {shown ? <img src={shown} alt={tag.alt} draggable={false} /> : null}
     </span>
   );
