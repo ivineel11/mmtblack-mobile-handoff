@@ -182,6 +182,9 @@ function Values({ value }: { value: unknown }) {
   );
 }
 
+/** Sections hidden for now (Vineel, 8 Dec 2026): set to true to bring them back */
+const SHOW = { links: false, contents: false };
+
 function Hub() {
   // The clips hold their space, so a link to an entry (#9-benefit-card-open) can land once the page has rendered
   useEffect(() => {
@@ -196,25 +199,29 @@ function Hub() {
         <p className="lede">
           Every interaction on the page at real speed and four times slower, with its exact values. The values on this page are read from <code>src/spec/motion.ts</code> when it’s built, so they always match the code. Open the clips on a phone and the live link side by side for the real feel.
         </p>
-        <ul className="links">
-          {LINKS.map(([label, href, note]) => (
-            <li key={label}>
-              <a href={href} target="_blank" rel="noreferrer">
-                <strong>{label}</strong>
-                <span>{note}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {SHOW.links && (
+          <ul className="links">
+            {LINKS.map(([label, href, note]) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noreferrer">
+                  <strong>{label}</strong>
+                  <span>{note}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </header>
 
-      <nav className="toc" aria-label="Interactions">
-        {ENTRIES.map((e) => (
-          <a key={e.n} href={`#${e.anchor}`}>
-            <span className="num">{String(e.n).padStart(2, '0')}</span> {e.title}
-          </a>
-        ))}
-      </nav>
+      {SHOW.contents && (
+        <nav className="toc" aria-label="Interactions">
+          {ENTRIES.map((e) => (
+            <a key={e.n} href={`#${e.anchor}`}>
+              <span className="num">{String(e.n).padStart(2, '0')}</span> {e.title}
+            </a>
+          ))}
+        </nav>
+      )}
 
       <section className="block">
         <h2>The Intro</h2>
