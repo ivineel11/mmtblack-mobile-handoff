@@ -32,6 +32,13 @@
   color: var(--tick);
 }
 
+/* F&B's New Tag (Figma 3364:3076): on the title's line, 12 after it, the title taking the rest. 32 × 14, the picture
+   32 × 14.222 from 0.11 above it (Fill, corners 4.741) */
+.withNew { flex-direction: row; align-items: center; gap: 12px; }
+.withNew .title { flex: 1; min-width: 0; }
+.newTag { flex: none; position: relative; width: 32px; height: 14px; }
+.newTag img { position: absolute; left: 0; top: -0.11px; display: block; width: 32px; height: 14.222px; object-fit: cover; border-radius: 4.741px; }
+
 /* The other five rows (Figma 3064:7219; 3282:32588 since 2026-12-07): not laid out while closed. Opening lays them out at once and a window over the
    list (clip-path) grows down to them while View more benefits and the sections below slide down (Benefits.tsx). */
 .moreWrap { display: none; }

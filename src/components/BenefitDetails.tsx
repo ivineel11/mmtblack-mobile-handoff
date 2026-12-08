@@ -885,7 +885,7 @@ function Carousel({ open }: { open: OpenBenefit }) {
         <div ref={shadow} className={s_.shadow} />
         <div ref={surface} className={s_.surface} data-surface="">
           <div ref={rowFace} className={`${rowClasses.row} ${s_.rowFace}`}>
-            <RowFace benefit={card} />
+            <RowFace benefit={card} still />
           </div>
           <div ref={cardFace} className={s_.morphCard}>
             <CardFace details={card.details} sync refs={{ picture: (e) => void (picture.current = e) }} />

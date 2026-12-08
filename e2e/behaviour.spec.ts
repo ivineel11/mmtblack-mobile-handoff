@@ -129,6 +129,30 @@ test.describe('intro', () => {
 
   // Vineel (2026-11-30): inside Spend details, Completed Spends and Completed Bookings roll up while their bars fill;
   // the headline amount stays still
+  test("the new tag plays from its first frame as the benefits list comes in, 12 after F&B's title", async ({ page }) => {
+    await page.goto('/?bars=show');
+    // While the skeleton shows, there is no picture yet, so the animation can't start unseen
+    await expect(page.locator('main')).toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('[data-new-tag] img')).toHaveCount(0);
+    await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false', { timeout: 15_000 });
+    // A fresh blob URL per play, so it starts from its first frame
+    await expect(page.locator('[data-new-tag] img')).toHaveAttribute('src', /^blob:/, { timeout: 5000 });
+    await expect(page.locator('[data-new-tag] img')).toHaveAttribute('alt', 'new');
+    // Figma 3364:3076: 32 × 14, 12 before the chevron, centred on the row; the picture 32 × 14.222 from 0.11 above
+    const boxes = await page.locator('[data-benefit="fnb-spa"]').evaluate((row) => {
+      const r = (el: Element) => {
+        const b = el.getBoundingClientRect();
+        return [b.x, b.y, b.width, b.height].map((v) => Math.round(v * 100) / 100);
+      };
+      return { tag: r(row.querySelector('[data-new-tag]')!), img: r(row.querySelector('[data-new-tag] img')!), chev: r(row.querySelector('img.chev')!) };
+    });
+    expect(boxes.tag[2]).toBe(32);
+    expect(boxes.tag[3]).toBe(14);
+    expect(boxes.chev[0] - (boxes.tag[0] + boxes.tag[2])).toBe(12);
+    expect(boxes.tag[1] + boxes.tag[3] / 2).toBe(boxes.chev[1] + boxes.chev[3] / 2);
+    expect([boxes.img[2], boxes.img[3], Math.round((boxes.tag[1] - boxes.img[1]) * 100) / 100]).toEqual([32, 14.22, 0.11]);
+  });
+
   test('Completed Spends and Completed Bookings roll up as their bars fill; the headline amount stays still', async ({ page }) => {
     await page.goto('/?bars=show');
     await expect(page.locator('#progress-headline [data-mode]')).toHaveCount(0);
@@ -171,6 +195,11 @@ test.describe('reduced motion', () => {
     await open(page);
     await expect(page.locator('[data-brand-gem] img')).toHaveAttribute('src', /\/logo-beam@4x\.webp$/);
     await expect(page.locator('[data-brand-gem] video')).toHaveCount(0);
+  });
+
+  test('the new tag shows its last frame, with no animation', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('[data-new-tag] img')).toHaveAttribute('src', /\/tag-new-still\.webp$/);
   });
 
   test('shows the settled page at once, with the Liquid sheen still', async ({ page }) => {

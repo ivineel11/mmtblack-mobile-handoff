@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { cubicBezier, motion, spring, type Variants } from 'motion/react';
-import { benefits, type Benefit } from '../data/landing';
-import { SECTIONS, SECTIONS_CLIP, clipStyle } from '../motion/intro';
+import { benefits, type Benefit, type NewTag } from '../data/landing';
+import { SECTIONS, SECTIONS_CLIP, clipStyle, clipValue } from '../motion/intro';
 import { useBoot } from '../motion/Boot';
 import { toCss, toMotion, useTuning } from '../motion/tuning';
 import { EASE_OUT, s, timeScale } from '../motion/config';
@@ -215,18 +215,79 @@ function Row({ benefit: b }: { benefit: Benefit }) {
   );
 }
 
-/** A row's content: the icon, the title and its tag, and the chevron. The card's surface carries it too. */
-export function RowFace({ benefit: b }: { benefit: Benefit }) {
+/** A row's content: the icon, the title and its tag, and the chevron. The card's surface carries it too (`still`). */
+export function RowFace({ benefit: b, still = false }: { benefit: Benefit; still?: boolean }) {
   return (
     <span className={s_.line}>
       <span className={s_.iconTitle}>
         <img className={s_.icon} src={b.icon} width={36} height={36} alt="" draggable={false} />
-        <span className={s_.text}>
+        <span className={`${s_.text} ${b.newTag ? s_.withNew : ''}`}>
           <span className={s_.title}>{b.title}</span>
           {b.tag ? <span className={s_.tag}>{b.tag}</span> : null}
+          {b.newTag ? <NewTagImage tag={b.newTag} still={still} /> : null}
         </span>
       </span>
       <img className="chev" src="/assets/icons/chev-20.svg" width={20} height={20} alt="" />
+    </span>
+  );
+}
+
+/** The benefit list's place in the Sections cascade: the tag plays from when it starts to fade in */
+const BENEFITS_IN = SECTIONS.indexOf('benefits');
+const blobs = new Map<string, Promise<Blob>>();
+const blobOf = (src: string) => {
+  let b = blobs.get(src);
+  if (!b) blobs.set(src, (b = fetch(src).then((r) => r.blob())));
+  return b;
+};
+
+/**
+ * The "new" tag: plays once from its first frame as the list comes in, and again on each replay of the intro (each play
+ * a fresh blob URL: the browser shares one animation between images of one URL, and this one stops on its last frame).
+ * Reduced motion and the details card show the last frame (Vineel, 2026-12-08).
+ */
+function NewTagImage({ tag, still }: { tag: NewTag; still: boolean }) {
+  const { reduced } = useBoot();
+  const animated = !still && !reduced;
+  const [src, setSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!animated) return;
+    const opacity = clipValue(SECTIONS_CLIP, 'opacity', BENEFITS_IN);
+    let alive = true;
+    let wanted = false;
+    let url: string | null = null;
+    const drop = () => {
+      if (url) URL.revokeObjectURL(url);
+      url = null;
+      setSrc(null);
+    };
+    const update = (o: number) => {
+      if (o > 0 === wanted) return;
+      wanted = o > 0;
+      if (!wanted) return drop();
+      blobOf(tag.src).then(
+        (b) => {
+          if (!alive || !wanted || url) return;
+          url = URL.createObjectURL(b);
+          setSrc(url);
+        },
+        () => alive && wanted && setSrc(tag.src),
+      );
+    };
+    update(opacity.get());
+    const off = opacity.on('change', update);
+    return () => {
+      alive = false;
+      off();
+      drop();
+    };
+  }, [animated, tag.src]);
+
+  const shown = animated ? src : tag.still;
+  return (
+    <span className={s_.newTag} data-new-tag="">
+      {shown ? <img src={shown} alt={tag.alt} draggable={false} /> : null}
     </span>
   );
 }
