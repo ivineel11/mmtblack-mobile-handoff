@@ -315,10 +315,10 @@ export const ENTRIES: Entry[] = [
     title: 'The “New” Tag',
     when: 'Once loaded',
     summary:
-      'On F&B and Spa Discount, the outlined “new” fills with a moving gradient as the benefits list fades in, then stays filled. It plays once, and again on each replay of the intro. With reduced motion, and in the benefit card, only its last frame shows.',
+      'On F&B and Spa Discount, the outlined “new” fills with a moving purple-red gradient as the benefits list fades in, then stays filled. It plays once. With reduced motion, and in the benefit card, only its last frame shows.',
     clip: 'new-tag',
     rows: [
-      ['Starts', 'as the benefits list starts to fade in', 'SECTIONS_CLIP, benefits'],
+      ['Starts', 'as the benefits list starts to fade in', "INTRO.Sections, item 3"],
       ['Length', '182 frames at 33 ms, about 6 s, once', 'tag-new.webp'],
       ['Size', '32 × 14, 12 px after the title', 'Benefits.module.css .newTag'],
       ['Files', 'tag-new.webp, tag-new-still.webp (last frame)', 'public/assets/icons/'],

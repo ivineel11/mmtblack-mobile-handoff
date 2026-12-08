@@ -76,7 +76,7 @@ function fingerScript({ clockRate }) {
 
 // ── Recording ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-async function recorder(page) {
+async function recorder(page, height = 800) {
   const cdp = await page.context().newCDPSession(page);
   let frames = [];
   let dir = '';
@@ -94,7 +94,7 @@ async function recorder(page) {
       dir = mkdtempSync(join(tmpdir(), 'clip-'));
       frames = [];
       offsets = [];
-      await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, everyNthFrame: 1, maxWidth: 360 * SCALE, maxHeight: 800 * SCALE });
+      await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, everyNthFrame: 1, maxWidth: 360 * SCALE, maxHeight: height * SCALE });
     },
     async stop() {
       const end = Date.now() / 1000;
@@ -196,7 +196,7 @@ const helpers = (page, k) => {
 };
 
 // ── The scenes, in docs/interactions.md's order. `url` is added to the page's address; `setup` runs before recording,
-//    `play` while recording; `crop` (CSS px) picks out one part of the screen. `slowClock` slows the page's clock for
+//    `play` while recording; `crop` (CSS px) picks out one part of the screen; `height` makes the screen taller. `slowClock` slows the page's clock for
 //    the 4x clip instead of ?slow=4, for things that keep their own time. One scene can make several clips. ────────────
 
 const LIST = '#benefits-title + *';
@@ -234,6 +234,8 @@ const scenes = [
     id: 'new-tag',
     // An animated picture keeps its own time (?slow=4 can't slow it), so its 4x clip is the 1x one slowed by ffmpeg
     stretch: true,
+    // A taller screen, so F&B's row is on it as the list comes in (at 800 it is just below the fold)
+    height: 1200,
     url: '/?bars=show&load=0',
     recordFromLoad: true,
     play: async (h) => {
@@ -424,11 +426,11 @@ try {
     const clips = scene.clips ?? [{ id: scene.id }];
     if (only && !clips.some((c) => c.id.includes(only))) continue;
     for (const k of scene.stretch ? [1] : [1, 4]) {
-      const context = await browser.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: SCALE });
+      const context = await browser.newContext({ viewport: { width: 360, height: scene.height ?? 800 }, deviceScaleFactor: SCALE });
       const page = await context.newPage();
       await page.addInitScript(fingerScript, { clockRate: scene.slowClock && k > 1 ? 1 / k : 1 });
       const h = helpers(page, k);
-      const rec = await recorder(page);
+      const rec = await recorder(page, scene.height);
       const url = `http://localhost:${PORT}${scene.url}${!scene.slowClock && k > 1 ? `&slow=${k}` : ''}`;
       if (scene.recordFromLoad) {
         await page.goto('about:blank');
