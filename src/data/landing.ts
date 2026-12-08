@@ -46,13 +46,14 @@ export const headline: { text: string; gold?: true; breakAfter?: true }[] = [
 
 export const earnings = {
   title: 'Earnings and Savings',
-  /** Figma 3280:24052 */
-  period: 'From 28 Jan 2025 till today',
+  /** The sum of the two cards (Vineel, 2026-12-08: kept, where Figma 3280:24053 reads ₹2,613) */
   total: 2042,
-  totalLabel: 'earned and saved',
+  /** Figma 3280:24053 (2026-12-08): the period now follows the total on its line (was "saved so far" under a period line) */
+  totalLabel: 'saved from 16 Aug 2024 till today',
+  /** Figma 3280:24058 and 3280:24068 (2026-12-08): 3D gold renders, 24 × 24, the same in every theme and tier */
   items: [
-    { id: 'mycash', amount: 1086, label: 'myCash earned', icon: '/assets/icons/mycash@3x.webp', coin: true },
-    { id: 'savings', amount: 956, label: 'Savings', icon: '/assets/icons/savings-24.svg', coin: false },
+    { id: 'mycash', amount: 1086, label: 'myCash earned', icon: '/assets/icons/mycash-gold@4x.webp' },
+    { id: 'savings', amount: 956, label: 'Savings', icon: '/assets/icons/savings-gold@4x.webp' },
   ],
 };
 

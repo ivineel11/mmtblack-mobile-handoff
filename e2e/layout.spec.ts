@@ -3,25 +3,25 @@ import { box, open, pageHeight, revealAll, scrollTo, sel } from './helpers';
 
 // Positions from Figma "Black Member Landing Screen" 3003:34009 (360 x 3247), page px, with the Benefits list as
 // "Benefits - Default State" 3282:32933 draws it since 2026-12-04 (rows 64 each, Flight's tag hidden: 243 tall, so
-// everything under it sits 56 higher than in 3003:34009: 42 from 2026-11-29, 14 more since). The Earnings card's period
-// (Figma 3280:24050, 2026-12-07) makes the card 186 and moves everything under it 20 lower; Figma's 3280:23996 has the
-// card 182 (16 lower) as it also sets the total 20/28, which the build keeps at 22/32.
+// everything under it sits 56 higher than in 3003:34009: 42 from 2026-11-29, 14 more since). The Earnings card
+// (Figma 3280:24047, 2026-12-08: the total and its period on one 26 px line, 16 above the tiles) is 164, so everything
+// under it sits 2 higher than with the 166 card of 3003:34009.
 const FIGMA = {
   brandGem: [152, 60, 56, 56],
   progress: [16, 234, 328, 345],
-  earningsCard: [16, 657, 328, 186],
-  benefitsList: [16, 921, 328, 243], // Figma 3282:33396 (closed; open it is 442, 3282:32588)
-  aboutTile: [16, 1242, 328, 262],
+  earningsCard: [16, 657, 328, 164],
+  benefitsList: [16, 899, 328, 243], // Figma 3282:33396 (closed; open it is 442, 3282:32588)
+  aboutTile: [16, 1220, 328, 262],
   tierCards: [
-    [32, 1314, 221, 138],
-    [269, 1314, 238, 138],
+    [32, 1292, 221, 138],
+    [269, 1292, 238, 138],
   ],
-  compareTable: [16, 1582, 328, 1596],
+  compareTable: [16, 1560, 328, 1596],
   // The footer (Figma 3259:20838, 2026-12-07): 24 under Compare, 18 tall, then 16 + the navigation bar
-  footer: [0, 3202, 360, 18],
+  footer: [0, 3180, 360, 18],
   // 3003:34009 is still 3247 tall in Figma; with 3282:32933's list and 3259:20838's footer the content ends at 3240
-  // (3211 before the footer), 3260 with the Earnings period
-  page: 3260,
+  // (3211 before the footer), 3238 with the 164 Earnings card
+  page: 3238,
 };
 
 /** Figma's box at zoom k, in a column that starts `left` px from the screen's edge */

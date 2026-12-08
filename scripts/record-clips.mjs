@@ -132,6 +132,17 @@ function encode({ dir, frames, end }, name, crop) {
   return out;
 }
 
+/** A clip slowed `k` times by ffmpeg (each frame held k times longer), for things the page's slow motion can't slow */
+function stretch(from, name, k) {
+  const out = join(OUT, `${name}.mp4`);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(OUT, `${from}.mp4`), '-vf', `setpts=${k}*PTS,fps=60,format=yuv420p`,
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-tune', 'animation', '-movflags', '+faststart', '-an', out]);
+  const sizes = JSON.parse(readFileSync(SIZES, 'utf8'));
+  sizes[name] = sizes[from];
+  writeFileSync(SIZES, JSON.stringify(Object.fromEntries(Object.entries(sizes).sort()), null, 2) + '\n');
+  return out;
+}
+
 // ── Helpers the scenes use (`k` is the slow-motion factor: every wait and gesture is k times longer) ──────────────────
 
 const helpers = (page, k) => {
@@ -217,6 +228,19 @@ const scenes = [
       { id: 'numbers', crop: async (h) => h.box('section[aria-labelledby="progress-headline"]', 8) },
       { id: 'fab-entrance', crop: async () => ({ x: 0, y: 600, width: 360, height: 200 }) },
     ],
+  },
+  {
+    // 17: the "new" tag plays once, from when the benefits list fades in (no skeleton: ?load=0)
+    id: 'new-tag',
+    // An animated picture keeps its own time (?slow=4 can't slow it), so its 4x clip is the 1x one slowed by ffmpeg
+    stretch: true,
+    url: '/?bars=show&load=0',
+    recordFromLoad: true,
+    play: async (h) => {
+      await h.ready();
+      await h.wait(4400); // the tag's ~6 s play, then a beat on its filled pill
+    },
+    clips: [{ id: 'new-tag', crop: async (h) => h.box(`${LIST} [data-benefit="fnb-spa"]`, 8) }],
   },
   {
     id: 'sheen',
@@ -399,7 +423,7 @@ try {
   for (const scene of scenes) {
     const clips = scene.clips ?? [{ id: scene.id }];
     if (only && !clips.some((c) => c.id.includes(only))) continue;
-    for (const k of [1, 4]) {
+    for (const k of scene.stretch ? [1] : [1, 4]) {
       const context = await browser.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: SCALE });
       const page = await context.newPage();
       await page.addInitScript(fingerScript, { clockRate: scene.slowClock && k > 1 ? 1 / k : 1 });
@@ -439,6 +463,7 @@ try {
       rmSync(taken.dir, { recursive: true, force: true });
       await context.close();
     }
+    if (scene.stretch) for (const c of clips) console.log(`${c.id}-4x`, 'from the 1x clip', stretch(`${c.id}-1x`, `${c.id}-4x`, 4).replace(ROOT + '/', ''));
   }
 } finally {
   await browser.close();

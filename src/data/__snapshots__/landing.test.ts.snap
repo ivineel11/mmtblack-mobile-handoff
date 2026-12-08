@@ -315,23 +315,20 @@ exports[`copy > matches the approved copy 1`] = `
     "items": [
       {
         "amount": 1086,
-        "coin": true,
-        "icon": "/assets/icons/mycash@3x.webp",
+        "icon": "/assets/icons/mycash-gold@4x.webp",
         "id": "mycash",
         "label": "myCash earned",
       },
       {
         "amount": 956,
-        "coin": false,
-        "icon": "/assets/icons/savings-24.svg",
+        "icon": "/assets/icons/savings-gold@4x.webp",
         "id": "savings",
         "label": "Savings",
       },
     ],
-    "period": "From 28 Jan 2025 till today",
     "title": "Earnings and Savings",
     "total": 2042,
-    "totalLabel": "earned and saved",
+    "totalLabel": "saved from 16 Aug 2024 till today",
   },
   "floatingButton": {
     "label": "Explore New Benefits",

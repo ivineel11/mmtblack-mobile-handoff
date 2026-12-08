@@ -38,8 +38,8 @@ const CRITICAL = [
   '/assets/icons/calendar-20.svg',
   '/assets/icons/chev-18-gold.svg',
   '/assets/icons/chev-20.svg',
-  '/assets/icons/mycash@3x.webp',
-  '/assets/icons/savings-24.svg',
+  '/assets/icons/mycash-gold@4x.webp',
+  '/assets/icons/savings-gold@4x.webp',
 ];
 function preload() {
   // The logo's still (the beam's loop plays over it once it has loaded) and the first screen's icons
