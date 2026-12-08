@@ -106,7 +106,7 @@ All content is in `src/data/landing.ts`, copied from Figma. Nothing in it is inv
 | `goal.spendTarget`, `spendDone`, `bookingsTarget`, `bookingsDone`, `deadline`, `periodLabel` | The progress card | From the account. The headline, the amounts left (`spendLeft`, `bookingsLeft`) and the spend rail's width (46.8% here) are all computed from these |
 | `headline` | The progress card's sentence, word by word. Gold runs are the amounts | Built from `goal`. Figma breaks the line after "booking" |
 | `earnings` | Period, total and the two tiles (myCash, Savings) | From the account |
-| `benefits.items` | Eight benefits in Figma's order, each with `id`, `title`, `icon` and `details` (the card: picture, title, text, button) | Likely from a CMS or config. A row gets a card by having `details` |
+| `benefits.items` | Eight benefits in Figma's order, each with `id`, `title`, `icon` and `details` (the card: picture, title, text, button). F&B also has `newTag`, the animated "new" beside its title | Likely from a CMS or config. A row gets a card by having `details`, and the "new" tag by having `newTag` |
 | `benefits.shown` | 3: the rows always shown. The rest open with View more benefits | Fixed |
 | `about`, `compare`, `compareRows` | Program copy and the tier table. `compare.yours` is the highlighted column (the member's tier) | Program copy. `yours` follows the member's tier |
 | `floatingButton`, `footer`, `appBarTitle` | Fixed copy | Fixed |

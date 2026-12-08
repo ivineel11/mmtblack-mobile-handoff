@@ -63,6 +63,8 @@ export type Benefit = {
   icon: string;
   /** Under the title (Figma's Tag, 4 below it); Figma hides Flight's "Used 2 times" since 2026-12-04 */
   tag?: string;
+  /** Figma's New Tag, 12 after the title on its line (3364:3076, 2026-12-08) */
+  newTag?: NewTag;
   /** The details card a tap on the row opens (BenefitDetails.tsx), when Figma has one for it */
   details?: BenefitDetails;
 };
@@ -90,6 +92,14 @@ export type BenefitDetails = {
   cta: string;
 };
 
+/**
+ * The animated "new" (101 × 47, 182 frames at 33 ms, about 6 s): the outlined tag Figma shows fills with a moving
+ * gradient and stays filled, playing once (Vineel, 2026-12-08). `still` is its last frame, for reduced motion and the
+ * details card.
+ */
+export type NewTag = { src: string; still: string; alt: string };
+const newTag: NewTag = { src: '/assets/icons/tag-new.webp', still: '/assets/icons/tag-new-still.webp', alt: 'new' };
+
 export const benefits = {
   title: 'Your Membership Benefits',
   items: [
@@ -101,6 +111,7 @@ export const benefits = {
       id: 'fnb-spa',
       title: 'F&B and Spa Discount',
       icon: '/assets/icons/benefit-fnb@4x.webp',
+      newTag,
       details: {
         image: {
           src: '/assets/benefits/fnb-spa-912.webp',

@@ -43,6 +43,11 @@ exports[`copy > matches the approved copy 1`] = `
         },
         "icon": "/assets/icons/benefit-fnb@4x.webp",
         "id": "fnb-spa",
+        "newTag": {
+          "alt": "new",
+          "src": "/assets/icons/tag-new.webp",
+          "still": "/assets/icons/tag-new-still.webp",
+        },
         "title": "F&B and Spa Discount",
       },
       {

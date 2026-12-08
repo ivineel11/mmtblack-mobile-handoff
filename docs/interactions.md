@@ -33,6 +33,7 @@ To watch any of these slowly, add `?slow=4` to a link. To see their values move,
 | 14 | [Floating button: tap](#14-floating-button-tap) | Tap |
 | 15 | [Floating button: the arrow loop](#15-floating-button-the-arrow-loop) | While open |
 | 16 | [Compare: pinned rows](#16-compare-pinned-rows) | Scroll |
+| 17 | [The "new" tag](#17-the-new-tag) | Load done |
 
 ---
 
@@ -579,3 +580,27 @@ The space between the bar and the title is filled with the page colour, so rows 
 **Code:** `src/components/CompareTable.tsx`.
 
 **Guarded by:** "Compare pins its title 28 px under the app bar, then its header row and current category"; screenshot "Compare pinned mid-scroll".
+
+---
+
+## 17. The "new" tag
+
+**Figma:** the New Tag (3364:3076) on F&B and Spa Discount in 3282:32933: 32 × 14, on the title's line, 12 after the title, which takes the rest of the row. The picture is 32 × 14.222, 0.11 above the tag's box, with 4.741 px corners.
+
+**Trigger:** the benefits list starting to fade in with the intro (the Sections clip, item 3).
+
+**What happens:** an animated WebP plays once, about 6 s: the outlined "new" Figma shows, then from about 1.8 s a moving purple-red gradient fills it. It stops on the filled pill and stays there. The picture is added only as the list starts to fade in, so the animation never plays behind the skeleton.
+
+**Values:** none to tune: the animation is the file (101 × 47, 182 frames at 33 ms, played once).
+- The animation is `public/assets/icons/tag-new.webp`.
+- The still is `tag-new-still.webp`, its last frame.
+
+Browsers share one animation between all images of the same URL, and this one stops on its last frame. The prototype gives each play its own blob URL so a replay of the intro starts it from the first frame. In production, where the intro plays once per visit, setting the `src` as the list comes in is enough.
+
+**Reduced motion:** only the still shows.
+
+**Accessibility:** the picture's alt text is "new", read after the title.
+
+**Code:** `NewTagImage` in `src/components/Benefits.tsx`; the tag is `newTag` on the benefit in `src/data/landing.ts`. The details card's copy of the row (row → card) shows the still, so the animation doesn't replay there.
+
+**Guarded by:** "the new tag plays from its first frame as the benefits list comes in, 12 after F&B's title"; "the new tag shows its last frame, with no animation".
