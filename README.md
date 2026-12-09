@@ -60,7 +60,7 @@ In: the light theme of the Black member landing, for a Platinum member in the re
 | The landing at 360 | 3003:34009 "Black Member Landing Screen" |
 | Its scrolled state (app bar filled) | 3003:34451 |
 | Light dates and flat gold rails | 3113:710 |
-| Earnings and Savings period | 3280:24050 |
+| Earnings and Savings | 3280:24047 |
 | Benefits list, closed and open | 3282:32933, 3282:32502 |
 | Benefit details cards and their carousel | 3064:5900 (copy and pictures), 3282:33359 (interaction) |
 | Floating button | 3298:5553 (open 3259:20363, minimized 3259:20804) |
@@ -105,7 +105,7 @@ All content is in `src/data/landing.ts`, copied from Figma. Nothing in it is inv
 | `member.name`, `tierLabel`, `validity`, `tier` | The header | From the member's account |
 | `goal.spendTarget`, `spendDone`, `bookingsTarget`, `bookingsDone`, `deadline`, `periodLabel` | The progress card | From the account. The headline, the amounts left (`spendLeft`, `bookingsLeft`) and the spend rail's width (46.8% here) are all computed from these |
 | `headline` | The progress card's sentence, word by word. Gold runs are the amounts | Built from `goal`. Figma breaks the line after "booking" |
-| `earnings` | Period, total and the two tiles (myCash, Savings) | From the account |
+| `earnings` | The total and its period (`totalLabel`, on one line), and the two tiles (myCash, Savings) | From the account. The total is the tiles' sum |
 | `benefits.items` | Eight benefits in Figma's order, each with `id`, `title`, `icon` and `details` (the card: picture, title, text, button). F&B also has `newTag`, the animated "new" beside its title | Likely from a CMS or config. A row gets a card by having `details`, and the "new" tag by having `newTag` |
 | `benefits.shown` | 3: the rows always shown. The rest open with View more benefits | Fixed |
 | `about`, `compare`, `compareRows` | Program copy and the tier table. `compare.yours` is the highlighted column (the member's tier) | Program copy. `yours` follows the member's tier |
@@ -163,6 +163,7 @@ These differ from Figma, or look odd, on purpose:
 - **The spend rail is 46.8% wide**: the real spend (93,696 of 2,00,000), not the width Figma draws.
 - **The progress card has no background blur.** Figma has one, but a blur over the moving backdrop costs frames, so its glass is a touch lighter.
 - **The backdrop is the animated Liquid sheen**, not Figma's still satin picture.
+- **The Earnings and Savings total is ₹2,042**, the sum of the two tiles, where Figma 3280:24053 reads ₹2,613. Design chose this.
 - **Copy is exactly Figma's**, including "Early Check-in & Late Check-out", "FAQ’s" and the short year in the headline's "16 Aug 27". Wording changes go through design.
 - **Flight's "Used 2 times" tag is hidden**, as Figma hides it.
 - **The skeleton shows for at least 4.9 s on every visit** (`LOADING.load` and `hold`), even on a fast load, so every member sees its passes. This was a design choice: change it only with design.

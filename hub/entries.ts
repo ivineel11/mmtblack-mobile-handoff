@@ -1,5 +1,5 @@
 /**
- * The hub's sixteen entries, in docs/interactions.md's order. Each one's values are read from the motion spec when the hub
+ * The hub's seventeen entries, in docs/interactions.md's order. Each one's values are read from the motion spec when the hub
  * is built, so they can't drift from the code; the words are a short summary of the spec's entry, which links from it.
  */
 import {
@@ -308,6 +308,21 @@ export const ENTRIES: Entry[] = [
       'As the table scrolls under the app bar, its title pins 28 px under the bar, then the header row with the member’s tier, then the current category. No animation: CSS position: sticky in a div table.',
     clip: 'compare',
     rows: [['Pins', 'title at bar + 28, header + 42, category + 70', 'CompareTable.module.css']],
+  },
+  {
+    n: 17,
+    anchor: '17-the-new-tag',
+    title: 'The “New” Tag',
+    when: 'Once loaded',
+    summary:
+      'On F&B and Spa Discount, the outlined “new” fills with a moving purple-red gradient as the benefits list fades in, then stays filled. It plays once. With reduced motion, and in the benefit card, only its last frame shows.',
+    clip: 'new-tag',
+    rows: [
+      ['Starts', 'as the benefits list starts to fade in', "INTRO.Sections, item 3"],
+      ['Length', '182 frames at 33 ms, about 6 s, once', 'tag-new.webp'],
+      ['Size', '32 × 14, 12 px after the title', 'Benefits.module.css .newTag'],
+      ['Files', 'tag-new.webp, tag-new-still.webp (last frame)', 'public/assets/icons/'],
+    ],
   },
 ];
 
